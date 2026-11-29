@@ -1223,5 +1223,249 @@ window.QB_A3 = [
     ],
     ans: 2,
     exp: "403 Forbidden: el servidor sabe quién es el usuario (autenticado), pero no tiene PERMISO para esa acción (autorización). 401 indica que falta la autenticación o que no es válida, y 404 que el recurso no existe."
+  },
+
+  /* ==================== 3.4 GESTIÓN DE DATOS (nuevas, 29 nov) ==================== */
+  {
+    id: "a3-101", sub: "3.4",
+    base: "La transacción T1 cambia un precio de 100 a 80 pero aún no hace COMMIT. En ese momento T2 lee el precio y obtiene 80. Después T1 hace ROLLBACK y el precio vuelve a 100.",
+    stem: "¿Qué anomalía ocurrió y qué nivel de aislamiento mínimo la evita?",
+    opts: [
+      "Lectura fantasma, que se evita con el nivel READ COMMITTED",
+      "Lectura sucia, que se evita con el nivel READ COMMITTED",
+      "Lectura no repetible, que se evita con READ UNCOMMITTED"
+    ],
+    ans: 1,
+    exp: "LECTURA SUCIA: una transacción lee datos que otra todavía no confirma y que luego se deshacen. READ COMMITTED solo deja leer datos confirmados, así que la evita. La lectura no repetible ocurre cuando el mismo dato cambia entre dos lecturas, y la fantasma cuando aparecen filas nuevas en una misma consulta. READ UNCOMMITTED es el nivel más bajo y sí permite la lectura sucia."
+  },
+  {
+    id: "a3-102", sub: "3.4",
+    base: "Un cliente hace un depósito, el sistema responde «operación confirmada» y un segundo después se va la luz en el centro de datos. Al reiniciar, el depósito sigue registrado gracias al registro de transacciones (log).",
+    stem: "¿Qué propiedad ACID se cumplió?",
+    opts: [
+      "Durabilidad",
+      "Aislamiento",
+      "Consistencia"
+    ],
+    ans: 0,
+    exp: "DURABILIDAD: una vez confirmada (COMMIT), la transacción permanece aunque falle el sistema; el manejador la recupera desde el log. El aislamiento evita que transacciones simultáneas se estorben, y la consistencia, que la base quede en un estado que viole sus reglas."
+  },
+  {
+    id: "a3-103", sub: "3.4",
+    base: "Tablas: CLIENTE(id, nombre) y PEDIDO(id, id_cliente, total). Se necesita la lista de clientes que NUNCA han hecho un pedido.",
+    stem: "¿Qué consulta da el resultado correcto?",
+    opts: [
+      "SELECT c.nombre FROM cliente c INNER JOIN pedido p ON c.id = p.id_cliente WHERE p.id IS NULL",
+      "SELECT c.nombre FROM cliente c LEFT JOIN pedido p ON c.id = p.id_cliente WHERE p.id IS NULL",
+      "SELECT c.nombre FROM cliente c LEFT JOIN pedido p ON c.id = p.id_cliente WHERE p.id > 0"
+    ],
+    ans: 1,
+    exp: "El LEFT JOIN conserva TODOS los clientes; a los que no tienen pedido les pone NULL en las columnas de PEDIDO, y el filtro IS NULL deja solo a esos. Con INNER JOIN solo salen los clientes que sí tienen pedido, así que el filtro no devuelve nada. Filtrar p.id > 0 deja justo a los que sí compraron."
+  },
+  {
+    id: "a3-104", sub: "3.4",
+    base: "El administrador ejecuta: GRANT SELECT, INSERT ON ventas TO analista; y más tarde: REVOKE INSERT ON ventas FROM analista;",
+    stem: "Estas sentencias pertenecen al sublenguaje…",
+    opts: [
+      "DDL, porque modifican la estructura de la tabla ventas",
+      "DML, porque cambian los datos que contiene la tabla ventas",
+      "DCL, porque otorgan y quitan permisos sobre los objetos"
+    ],
+    ans: 2,
+    exp: "DCL (Data Control Language): GRANT y REVOKE controlan los PERMISOS de los usuarios. DDL define estructura (CREATE, ALTER, DROP), DML manipula datos (SELECT, INSERT, UPDATE, DELETE) y TCL controla transacciones (COMMIT, ROLLBACK, SAVEPOINT)."
+  },
+  {
+    id: "a3-105", sub: "3.4",
+    base: "Recursos humanos pide que, cada vez que alguien cambie el salario de un empleado, se guarde automáticamente en la tabla BITACORA el salario anterior, el nuevo, el usuario y la fecha, sin depender de la aplicación.",
+    stem: "¿Qué objeto de la base de datos resuelve esto?",
+    opts: [
+      "Un disparador (trigger) AFTER UPDATE sobre la tabla de empleados",
+      "Una vista que muestre los salarios junto con la fecha de consulta",
+      "Un índice sobre la columna salario para acelerar la auditoría"
+    ],
+    ans: 0,
+    exp: "Un DISPARADOR (trigger) se ejecuta AUTOMÁTICAMENTE ante un evento (INSERT, UPDATE o DELETE) sobre una tabla. Con AFTER UPDATE puede leer el valor anterior y el nuevo y escribir la bitácora, aunque el cambio venga de cualquier aplicación. Una vista solo muestra datos y un índice solo acelera búsquedas."
+  },
+  {
+    id: "a3-106", sub: "3.4",
+    base: "Se crea un índice compuesto sobre EMPLEADO(apellido, nombre). Hay tres consultas frecuentes: (1) WHERE apellido = 'Ruiz'; (2) WHERE apellido = 'Ruiz' AND nombre = 'Ana'; (3) WHERE nombre = 'Ana'.",
+    stem: "¿Cuáles pueden aprovechar el índice de forma directa?",
+    opts: [
+      "Las tres, porque el índice contiene ambas columnas",
+      "Solo la 2, porque el índice exige usar las dos columnas",
+      "La 1 y la 2, porque empiezan por la primera columna"
+    ],
+    ans: 2,
+    exp: "Un índice compuesto (árbol B) se ordena primero por la PRIMERA columna y, dentro de ella, por la segunda, como un directorio por apellido y luego nombre. Sirve para buscar por apellido, o por apellido y nombre (regla del prefijo izquierdo). Buscar solo por nombre es como buscar a todas las «Ana» en un directorio ordenado por apellido: hay que recorrerlo completo."
+  },
+  {
+    id: "a3-107", sub: "3.4",
+    base: "En una base distribuida, la tabla EMPLEADO primero se divide por columnas (datos personales y datos de nómina) y después el fragmento de nómina se divide por filas según la región.",
+    stem: "¿Qué tipo de fragmentación se aplicó?",
+    opts: [
+      "Horizontal derivada",
+      "Mixta o híbrida",
+      "Vertical pura"
+    ],
+    ans: 1,
+    exp: "FRAGMENTACIÓN MIXTA (híbrida): combina la vertical (por columnas) y la horizontal (por filas) sobre la misma tabla. La horizontal derivada fragmenta una tabla según la fragmentación de otra relacionada con ella, y la vertical pura solo separa columnas."
+  },
+  {
+    id: "a3-108", sub: "3.4",
+    base: "En un sistema bancario distribuido, la cajera consulta SELECT * FROM cuenta WHERE id = 503 sin saber que esa cuenta está guardada en el servidor de Guadalajara y no en el de la Ciudad de México.",
+    stem: "¿Qué propiedad de las bases de datos distribuidas se observa?",
+    opts: [
+      "Transparencia de localización",
+      "Autonomía local de cada sitio",
+      "Replicación síncrona de datos"
+    ],
+    ans: 0,
+    exp: "TRANSPARENCIA DE LOCALIZACIÓN: el usuario consulta los datos sin saber en qué sitio están guardados; el sistema distribuido resuelve dónde buscarlos. La autonomía local es la capacidad de cada sitio de operar por su cuenta, y la replicación síncrona trata de mantener copias idénticas, que aquí no se menciona."
+  },
+  {
+    id: "a3-109", sub: "3.4",
+    base: "Una empresa hace un respaldo completo cada domingo y, de lunes a sábado, un respaldo que copia todo lo que cambió desde el último respaldo COMPLETO. El jueves falla el disco.",
+    stem: "¿Qué tipo de respaldo diario usa y qué necesita para restaurar?",
+    opts: [
+      "Incremental: el completo del domingo y los de lunes a miércoles",
+      "Espejo: solo la copia más reciente, que siempre está al día",
+      "Diferencial: el completo del domingo y el respaldo del miércoles"
+    ],
+    ans: 2,
+    exp: "El respaldo DIFERENCIAL copia todo lo que cambió desde el último COMPLETO, así que para restaurar basta el completo y el último diferencial. El INCREMENTAL copia solo lo que cambió desde el último respaldo de cualquier tipo: es más rápido de hacer, pero para restaurar se necesitan el completo y TODOS los incrementales en orden."
+  },
+  {
+    id: "a3-110", sub: "3.4",
+    base: "Una tienda guarda sus pedidos en MongoDB y ya no caben en un solo servidor. El equipo reparte los documentos entre varios servidores según el id del cliente, de modo que cada servidor guarda una parte de los pedidos.",
+    stem: "Esta técnica se llama…",
+    opts: [
+      "Replicación maestro-esclavo, porque cada servidor tiene una copia",
+      "Sharding, que es una fragmentación horizontal por clave",
+      "Normalización, porque divide los pedidos en varias tablas"
+    ],
+    ans: 1,
+    exp: "SHARDING: se reparten los datos entre varios servidores (shards) según una clave (shard key), como el id del cliente. Es una FRAGMENTACIÓN HORIZONTAL: cada servidor tiene distintos documentos, no copias. La replicación guarda los MISMOS datos en varios nodos para disponibilidad, y la normalización trata de eliminar redundancia en el diseño."
+  },
+
+  /* ==================== 3.1 LENGUAJES DE DESARROLLO (nuevas, 29 nov) ==================== */
+  {
+    id: "a3-111", sub: "3.1",
+    base: "Un equipo desarrolla el firmware de un sensor con 32 KB de memoria. Necesita controlar exactamente cuándo se reserva y libera memoria y no puede tolerar pausas inesperadas.",
+    stem: "¿Qué lenguaje conviene y por qué?",
+    opts: [
+      "C, porque compila a código nativo y la memoria se maneja a mano",
+      "Java, porque su recolector de basura libera la memoria solo",
+      "Python, porque su intérprete ocupa poca memoria en el sensor"
+    ],
+    ans: 0,
+    exp: "En sistemas EMBEBIDOS con pocos recursos se usa C (o C++): compila a código máquina eficiente y da control directo de la memoria (malloc/free o memoria estática). El RECOLECTOR DE BASURA de Java puede pausar el programa en momentos impredecibles y requiere una máquina virtual, y el intérprete de Python consume más memoria y CPU que un binario nativo."
+  },
+  {
+    id: "a3-112", sub: "3.1",
+    base: "En Java, un programa crea muchos objetos temporales dentro de un ciclo y nunca llama a una función para liberarlos. Aun así, la memoria no crece sin control.",
+    stem: "¿Qué mecanismo lo explica?",
+    opts: [
+      "El compilador elimina los objetos temporales antes de ejecutar",
+      "El recolector de basura libera los objetos que ya no se usan",
+      "La JVM guarda los objetos en disco cuando se acaba la memoria"
+    ],
+    ans: 1,
+    exp: "El RECOLECTOR DE BASURA (garbage collector) de la JVM detecta los objetos que ya no tienen referencias y libera su memoria automáticamente. Por eso en Java y C# no se libera memoria a mano, a diferencia de C (free) o C++ (delete). El compilador no elimina objetos, y la JVM no los manda al disco."
+  },
+  {
+    id: "a3-113", sub: "3.1",
+    base: "try {\n  archivo = abrir(\"datos.txt\");\n  procesar(archivo);\n} catch (IOException e) {\n  registrarError(e);\n} finally {\n  cerrar(archivo);\n}",
+    stem: "¿Cuándo se ejecuta el bloque finally?",
+    opts: [
+      "Solo si procesar() lanza una excepción que el catch atrapa",
+      "Solo si el bloque try termina sin lanzar ninguna excepción",
+      "Siempre, haya o no excepción, para liberar el recurso"
+    ],
+    ans: 2,
+    exp: "El bloque FINALLY se ejecuta SIEMPRE al salir del try, tanto si hubo excepción como si no. Por eso es el lugar para liberar recursos (cerrar archivos, conexiones). El catch solo se ejecuta cuando ocurre una excepción del tipo indicado."
+  },
+  {
+    id: "a3-114", sub: "3.1",
+    base: "Un programa busca un número de cuenta en un arreglo de 1 000 000 de elementos que está ORDENADO. Puede revisar los elementos uno por uno o usar búsqueda binaria.",
+    stem: "¿Cuántas comparaciones necesita, como máximo, la búsqueda binaria?",
+    opts: [
+      "Unas 20, porque divide el arreglo a la mitad en cada paso",
+      "Unas 1 000, porque revisa la raíz cuadrada del tamaño total",
+      "Unas 500 000, porque en promedio revisa la mitad del arreglo"
+    ],
+    ans: 0,
+    exp: "La BÚSQUEDA BINARIA compara con el elemento central y descarta la mitad en cada paso: O(log n). Como 2^20 ≈ 1 000 000, bastan unas 20 comparaciones. Requiere que el arreglo esté ORDENADO. La búsqueda lineal es O(n): hasta un millón de comparaciones en el peor caso y medio millón en promedio."
+  },
+  {
+    id: "a3-115", sub: "3.1",
+    base: "En un sistema de cobros hecho en Java, la suma 0.1 + 0.2 guardada en una variable double da 0.30000000000000004, y algunos estados de cuenta no cuadran por centavos.",
+    stem: "¿Cuál es la causa y la solución adecuada?",
+    opts: [
+      "El double es muy pequeño; conviene cambiarlo por un tipo long",
+      "El double usa binario y redondea; conviene usar BigDecimal",
+      "La JVM tiene un error de cálculo; conviene redondear al final"
+    ],
+    ans: 1,
+    exp: "Los tipos de PUNTO FLOTANTE (float, double) guardan los números en binario y no pueden representar exactamente valores como 0.1, así que acumulan errores de redondeo. Para dinero se usa un tipo DECIMAL exacto: BigDecimal en Java, decimal en C# o NUMERIC en SQL. No es un error de la JVM, y redondear al final no corrige los errores ya acumulados."
+  },
+  {
+    id: "a3-116", sub: "3.1",
+    base: "En Python:\n\nx = -1\nif x > 0:\n    print(\"positivo\")\nprint(\"fin\")",
+    stem: "¿Qué imprime y por qué?",
+    opts: [
+      "«positivo» y «fin», porque las dos líneas están en el programa",
+      "Nada, porque falta cerrar el bloque del if con una llave",
+      "Solo «fin», porque la sangría marca qué líneas están en el if"
+    ],
+    ans: 2,
+    exp: "En Python la SANGRÍA (indentación) define los bloques; no se usan llaves. print(\"positivo\") está dentro del if y no se ejecuta porque x no es mayor que 0. print(\"fin\") está al nivel del if, fuera del bloque, y se ejecuta siempre."
+  },
+  {
+    id: "a3-117", sub: "3.1",
+    base: "En Java:\n\nif (cliente != null && cliente.getSaldo() > 0) {\n   cobrar(cliente);\n}\n\nEn una ejecución, cliente vale null.",
+    stem: "¿Qué ocurre al evaluar la condición?",
+    opts: [
+      "Lanza NullPointerException al llamar a getSaldo()",
+      "Da false sin llamar a getSaldo(), por cortocircuito",
+      "No compila, porque no se puede comparar un objeto con null"
+    ],
+    ans: 1,
+    exp: "El operador && hace EVALUACIÓN EN CORTOCIRCUITO: si la primera parte es falsa, ya no evalúa la segunda porque el resultado será falso de todos modos. Como cliente es null, nunca se llama a getSaldo() y no hay excepción. Con el operador & (sin cortocircuito) sí se evaluarían ambas partes y fallaría."
+  },
+  {
+    id: "a3-118", sub: "3.1",
+    base: "En Java:\n\nint a = 7 / 2;\ndouble b = 7 / 2.0;\nSystem.out.println(a + \" \" + b);",
+    stem: "¿Qué imprime el programa?",
+    opts: [
+      "3 3.5",
+      "3.5 3.5",
+      "4 3.5"
+    ],
+    ans: 0,
+    exp: "7 / 2 es una DIVISIÓN ENTERA porque ambos operandos son int: el resultado se trunca a 3 (no se redondea a 4). En 7 / 2.0 un operando es double, así que la división es real y da 3.5. Es un error común creer que dividir siempre da decimales."
+  },
+  {
+    id: "a3-119", sub: "3.1",
+    base: "En Java:\n\nint[] calificaciones = new int[5];\ncalificaciones[5] = 10;",
+    stem: "¿Qué ocurre y en qué momento?",
+    opts: [
+      "Error de compilación, porque el índice 5 no existe en el arreglo",
+      "Se guarda el 10 en la última posición, porque el arreglo tiene 5",
+      "Excepción en ejecución, porque los índices válidos van de 0 a 4"
+    ],
+    ans: 2,
+    exp: "Un arreglo de 5 elementos tiene índices de 0 a 4. Java verifica los límites en EJECUCIÓN y lanza ArrayIndexOutOfBoundsException al usar el índice 5. El compilador no detecta este error, y la última posición válida es la 4, no la 5. En C no hay verificación: se escribiría fuera del arreglo y se corrompería la memoria."
+  },
+  {
+    id: "a3-120", sub: "3.1",
+    base: "Un reporte en Java arma un texto de 50 000 líneas con resultado = resultado + linea; dentro de un ciclo, y tarda varios minutos.",
+    stem: "¿Por qué es lento y qué conviene usar?",
+    opts: [
+      "Porque el ciclo es infinito; conviene agregar una condición de salida",
+      "Porque String es inmutable y crea un objeto nuevo; conviene StringBuilder",
+      "Porque el texto es muy largo; conviene guardarlo en un arreglo de char"
+    ],
+    ans: 1,
+    exp: "En Java los String son INMUTABLES: cada concatenación crea un objeto nuevo y copia todo el texto anterior, así que el ciclo hace un trabajo que crece de forma cuadrática. StringBuilder modifica un solo búfer interno y agrega cada línea sin copiar lo anterior. El ciclo sí termina; solo es ineficiente."
   }
 ];

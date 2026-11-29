@@ -789,5 +789,127 @@ window.QB_A4 = [
     ],
     ans: 0,
     exp: "MODELO EN V: variante de la cascada que vincula cada nivel de especificación con su nivel de prueba (verificación y validación). Ventaja: los criterios de prueba se definen temprano. Desventaja: sigue siendo secuencial y poco flexible ante cambios. El espiral se centra en el análisis de riesgos en cada ciclo; el prototipado evolutivo refina un sistema parcial con la retroalimentación del usuario."
+  },
+
+  /* ==================== 4.2 CALIDAD DE SOFTWARE (nuevas, 29 nov) ==================== */
+  {
+    id: "a4-66", sub: "4.2",
+    base: "El sistema de citas pasó todas las pruebas contra su especificación. Antes de liberarlo, el equipo lo prueba una semana con recepcionistas reales para confirmar que de verdad les resuelve el trabajo diario.",
+    stem: "Esta última actividad corresponde a la…",
+    opts: [
+      "Verificación: ¿estamos construyendo el producto correctamente?",
+      "Validación: ¿estamos construyendo el producto correcto?",
+      "Inspección: ¿cumple el código con el estándar de codificación?"
+    ],
+    ans: 1,
+    exp: "VALIDACIÓN: comprobar con los usuarios que el producto satisface su NECESIDAD real («el producto correcto»). La VERIFICACIÓN revisa que el producto cumpla su especificación («el producto correctamente»), y eso ya se había hecho con las pruebas. Una inspección es una técnica de revisión formal de un artefacto."
+  },
+  {
+    id: "a4-67", sub: "4.2",
+    base: "Una empresa evalúa su madurez con los niveles de CMMI.\n\n1. Definido\n2. Inicial\n3. En optimización\n4. Gestionado\n5. Gestionado cuantitativamente",
+    stem: "¿Cuál es el orden de los niveles, del más bajo al más alto?",
+    opts: [
+      "2, 4, 1, 5, 3",
+      "2, 1, 4, 5, 3",
+      "2, 4, 5, 1, 3"
+    ],
+    ans: 0,
+    exp: "Niveles de madurez de CMMI: 1 INICIAL (procesos impredecibles), 2 GESTIONADO (procesos planificados y controlados por proyecto), 3 DEFINIDO (procesos estándar para toda la organización), 4 GESTIONADO CUANTITATIVAMENTE (se controlan con métricas y estadística) y 5 EN OPTIMIZACIÓN (mejora continua)."
+  },
+  {
+    id: "a4-68", sub: "4.2",
+    base: "Hasta ahora cada proyecto de una consultora trabajaba a su manera. La dirección crea un conjunto de procesos estándar para toda la organización y cada proyecto los adapta con reglas definidas.",
+    stem: "Según CMMI, la empresa está pasando al nivel…",
+    opts: [
+      "2, Gestionado",
+      "4, Gestionado cuantitativamente",
+      "3, Definido"
+    ],
+    ans: 2,
+    exp: "La señal del nivel 3, DEFINIDO, es que los procesos son ESTÁNDAR A NIVEL ORGANIZACIÓN y cada proyecto los adapta (tailoring). En el nivel 2 cada proyecto planifica y controla sus propios procesos, y en el 4 los procesos se controlan con métricas y estadística."
+  },
+  {
+    id: "a4-69", sub: "4.2",
+    base: "Tras corregir un error en el cálculo de impuestos, el equipo vuelve a ejecutar el conjunto completo de pruebas automatizadas del sistema para asegurarse de que la corrección no descompuso otras funciones.",
+    stem: "¿Qué tipo de prueba realiza?",
+    opts: [
+      "De regresión",
+      "De aceptación",
+      "De estrés"
+    ],
+    ans: 0,
+    exp: "PRUEBAS DE REGRESIÓN: se repiten las pruebas ya existentes después de un cambio para detectar efectos secundarios en lo que antes funcionaba. Por eso conviene automatizarlas. Las de aceptación las hace el cliente para aprobar el sistema, y las de estrés llevan el sistema más allá de su carga máxima."
+  },
+  {
+    id: "a4-70", sub: "4.2",
+    base: "Un campo acepta edades de 18 a 65 años. El probador diseña casos con los valores 17, 18, 65 y 66.",
+    stem: "¿Qué técnica de prueba aplica?",
+    opts: [
+      "Cobertura de ramas, de caja blanca, con base en el código",
+      "Análisis de valores límite, de caja negra, en los bordes",
+      "Prueba de humo, para revisar rápido que el sistema arranca"
+    ],
+    ans: 1,
+    exp: "ANÁLISIS DE VALORES LÍMITE: los errores suelen estar en los BORDES de los rangos (usar < en lugar de <=), así que se prueban los límites y sus vecinos inmediatos. Es una técnica de CAJA NEGRA, porque se basa en la especificación y no en el código. Suele combinarse con la partición de equivalencia."
+  },
+  {
+    id: "a4-71", sub: "4.2",
+    base: "Un equipo debe documentar su plan de pruebas, sus casos de prueba y sus reportes de incidentes siguiendo una norma internacional específica para pruebas de software.",
+    stem: "¿Qué norma deben usar?",
+    opts: [
+      "ISO/IEC 25010, del modelo de calidad del producto",
+      "ISO 9001, del sistema de gestión de la calidad",
+      "ISO/IEC/IEEE 29119, de pruebas de software"
+    ],
+    ans: 2,
+    exp: "ISO/IEC/IEEE 29119 es la familia de normas de PRUEBAS DE SOFTWARE; su parte 3 define la documentación (plan de pruebas, especificación de casos y reportes de incidentes) y reemplazó a la IEEE 829. ISO/IEC 25010 define las características de calidad del producto, e ISO 9001 un sistema de gestión de calidad general."
+  },
+  {
+    id: "a4-72", sub: "4.2",
+    base: "Una función tiene un solo if sin else:\n\nsi (total > 1000) { aplicarDescuento(); }\nregresar total;\n\nEl único caso de prueba usa total = 1500.",
+    stem: "¿Qué cobertura logra ese caso?",
+    opts: [
+      "100 % de sentencias, pero solo 50 % de ramas",
+      "100 % de sentencias y 100 % de ramas",
+      "50 % de sentencias y 50 % de ramas"
+    ],
+    ans: 0,
+    exp: "Con total = 1500 se ejecutan TODAS las sentencias (la condición, el descuento y el return): 100 % de cobertura de sentencias. Pero la condición tiene dos ramas (verdadera y falsa) y solo se probó la verdadera: 50 % de cobertura de ramas. Falta un caso con total <= 1000. La cobertura de ramas es más exigente que la de sentencias."
+  },
+  {
+    id: "a4-73", sub: "4.2",
+    base: "Antes de aceptar cada cambio, una herramienta revisa el código fuente sin ejecutarlo y reporta código duplicado, variables sin usar, funciones demasiado complejas y posibles vulnerabilidades.",
+    stem: "¿Qué técnica de aseguramiento de calidad es?",
+    opts: [
+      "Prueba dinámica de caja negra con datos de entrada",
+      "Prueba de carga con usuarios simulados en paralelo",
+      "Análisis estático de código con una herramienta"
+    ],
+    ans: 2,
+    exp: "El ANÁLISIS ESTÁTICO revisa el código SIN EJECUTARLO (herramientas como SonarQube o linters) y detecta malas prácticas, complejidad, duplicación y vulnerabilidades. Las pruebas DINÁMICAS, como las de caja negra o las de carga, sí ejecutan el programa."
+  },
+  {
+    id: "a4-74", sub: "4.2",
+    base: "Una tienda en línea espera 5 000 usuarios el Buen Fin. Hace dos pruebas: (1) simula los 5 000 usuarios para comprobar que responde en menos de 2 s; (2) sube la carga hasta 20 000 usuarios para ver en qué punto falla y cómo se recupera.",
+    stem: "¿Cómo se llaman las pruebas (1) y (2)?",
+    opts: [
+      "(1) de estrés y (2) de carga",
+      "(1) de carga y (2) de estrés",
+      "(1) de humo y (2) de volumen"
+    ],
+    ans: 1,
+    exp: "La PRUEBA DE CARGA verifica el comportamiento con la carga ESPERADA (los 5 000 usuarios). La PRUEBA DE ESTRÉS lleva el sistema MÁS ALLÁ de su capacidad para encontrar su punto de quiebre y ver cómo falla y se recupera. La prueba de humo revisa rápido que lo básico funcione, y la de volumen usa grandes cantidades de datos."
+  },
+  {
+    id: "a4-75", sub: "4.2",
+    base: "Al terminar el desarrollo, el cliente ejecuta los escenarios de su negocio con datos reales y decide si firma la recepción del sistema.",
+    stem: "¿Qué nivel de prueba es?",
+    opts: [
+      "Prueba de aceptación",
+      "Prueba de integración",
+      "Prueba unitaria"
+    ],
+    ans: 0,
+    exp: "Niveles de prueba: UNITARIA (cada componente por separado, la hace el desarrollador), de INTEGRACIÓN (la interacción entre componentes), de SISTEMA (el sistema completo contra los requerimientos) y de ACEPTACIÓN (el cliente o usuario decide si el sistema cumple y lo recibe; también se conoce como UAT)."
   }
 ];
