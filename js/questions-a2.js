@@ -593,5 +593,127 @@ window.QB_A2 = [
     ],
     ans: 2,
     exp: "Un buen ESCENARIO DE TAREA es realista, da contexto y una meta («Tu libro vence mañana y aún no lo terminas; consigue más días para leerlo») sin decir cómo lograrla ni usar las palabras de la interfaz. Si se dictan los pasos, la prueba deja de medir qué tan fácil es encontrar la función. También debe tener un final claro, para saber si se completó y medir éxito, tiempo y errores. El realismo se busca, no se evita, y la satisfacción es una métrica más, no la única."
+  },
+
+  /* ==================== 2.1 DISEÑO ARQUITECTÓNICO (nuevas, 29 nov) ==================== */
+  {
+    id: "a2-57", sub: "2.1",
+    base: "En un sistema de reservaciones, la lógica del negocio no conoce ni la base de datos ni la interfaz web. Se comunica con ellas por medio de interfaces, y cada tecnología externa se conecta con un adaptador. Así se cambió MySQL por PostgreSQL sin tocar el núcleo.",
+    stem: "¿Qué estilo arquitectónico se aplicó?",
+    opts: [
+      "Hexagonal, de puertos y adaptadores",
+      "Cliente-servidor de dos capas",
+      "Tuberías y filtros en secuencia"
+    ],
+    ans: 0,
+    exp: "ARQUITECTURA HEXAGONAL (puertos y adaptadores, de Alistair Cockburn): el DOMINIO queda en el centro y define PUERTOS (interfaces); la base de datos, la web o las APIs externas se conectan con ADAPTADORES. Se puede cambiar una tecnología externa sin modificar la lógica del negocio y probar el núcleo de forma aislada."
+  },
+  {
+    id: "a2-58", sub: "2.1",
+    base: "Un editor de código ofrece un núcleo mínimo (abrir, editar y guardar archivos). Todo lo demás, como el soporte de cada lenguaje, los temas o el depurador, se instala como extensiones que el núcleo carga sin modificarse.",
+    stem: "¿Qué estilo arquitectónico describe?",
+    opts: [
+      "Arquitectura en capas cerradas",
+      "Microkernel o de complementos",
+      "Arquitectura orientada a servicios"
+    ],
+    ans: 1,
+    exp: "MICROKERNEL (o de plug-ins): un NÚCLEO pequeño con lo esencial y COMPLEMENTOS independientes que agregan funciones y se registran en el núcleo. Es el estilo de los editores, navegadores con extensiones y algunos sistemas operativos. Facilita agregar funciones sin tocar el núcleo."
+  },
+  {
+    id: "a2-59", sub: "2.1",
+    base: "En una red para compartir archivos, cada computadora descarga partes del archivo de otras y, al mismo tiempo, sirve a las demás las partes que ya tiene. No hay un servidor central.",
+    stem: "¿Qué arquitectura se usa?",
+    opts: [
+      "Cliente-servidor centralizada",
+      "Basada en un repositorio central",
+      "Entre pares (peer-to-peer)"
+    ],
+    ans: 2,
+    exp: "PEER-TO-PEER (entre pares): cada nodo es a la vez CLIENTE y SERVIDOR, y no hay un punto central del que dependan todos. Escala bien porque cada nodo nuevo también aporta recursos. En cliente-servidor los clientes solo consumen y un servidor central atiende, y en el de repositorio todos comparten un almacén central de datos."
+  },
+  {
+    id: "a2-60", sub: "2.1",
+    base: "Una app móvil consume 15 microservicios. En lugar de llamar a cada uno directamente, todas las peticiones entran por un solo punto que verifica el token, aplica límites de uso y las envía al microservicio que corresponde.",
+    stem: "¿Cómo se llama ese componente?",
+    opts: [
+      "Balanceador de carga del servidor web",
+      "API Gateway de los microservicios",
+      "Base de datos compartida por servicio"
+    ],
+    ans: 1,
+    exp: "El API GATEWAY es la puerta de entrada ÚNICA a los microservicios: ENRUTA cada petición, centraliza la autenticación, los límites de uso y, a veces, junta respuestas de varios servicios. Un balanceador de carga solo reparte peticiones entre copias del MISMO servicio, sin enrutar por funcionalidad."
+  },
+  {
+    id: "a2-61", sub: "2.1",
+    base: "Un banco integra sus sistemas de crédito, tarjetas y seguros. Todos se comunican a través de un bus empresarial (ESB) central que transforma los mensajes, aplica reglas y orquesta los servicios.",
+    stem: "¿Qué estilo arquitectónico es?",
+    opts: [
+      "Microservicios con base de datos propia",
+      "Arquitectura orientada a servicios (SOA)",
+      "Arquitectura monolítica en capas"
+    ],
+    ans: 1,
+    exp: "La SOA organiza el sistema en SERVICIOS empresariales que se comunican, típicamente, mediante un ESB (bus de servicios) central que transforma, enruta y orquesta los mensajes. Los MICROSERVICIOS son más pequeños e independientes, cada uno con su propia base de datos, y evitan un bus central inteligente («endpoints inteligentes, tuberías simples»)."
+  },
+  {
+    id: "a2-62", sub: "2.1",
+    base: "Una plataforma de comercio recibe pocas escrituras (pedidos) y muchísimas lecturas (búsquedas y catálogos). El equipo separa el modelo que procesa las órdenes de cambio del modelo, optimizado aparte, que responde las consultas.",
+    stem: "Este patrón se conoce como…",
+    opts: [
+      "CQRS: separar comandos (escritura) de consultas (lectura)",
+      "MVC: separar el modelo, la vista y el controlador de la app",
+      "Broker: un intermediario que localiza servicios remotos"
+    ],
+    ans: 0,
+    exp: "CQRS (Command Query Responsibility Segregation): separa el modelo de ESCRITURA (comandos que cambian el estado) del de LECTURA (consultas), para escalar y optimizar cada uno por su lado. Suele combinarse con eventos para actualizar el modelo de lectura. MVC separa la interfaz de la lógica, y el broker coordina la comunicación entre componentes distribuidos."
+  },
+  {
+    id: "a2-63", sub: "2.1",
+    base: "El servicio de pagos de una tienda depende de un servicio externo de antifraude que a veces deja de responder. Cuando falla varias veces seguidas, el sistema deja de llamarlo por un tiempo, responde con una alternativa y después vuelve a probar.",
+    stem: "¿Qué táctica o patrón se aplica y qué atributo favorece?",
+    opts: [
+      "Caché, para mejorar el rendimiento de las consultas repetidas",
+      "Cola de mensajes, para mejorar la escalabilidad del sistema",
+      "Circuit breaker, para mejorar la disponibilidad y resiliencia"
+    ],
+    ans: 2,
+    exp: "CIRCUIT BREAKER (cortocircuito): como un interruptor eléctrico, tras varias fallas se «abre» y deja de llamar al servicio caído por un tiempo, para no saturarlo ni bloquear al sistema; luego prueba de nuevo («medio abierto») y, si responde, se «cierra». Evita fallas en cadena y mejora la DISPONIBILIDAD y la resiliencia."
+  },
+  {
+    id: "a2-64", sub: "2.1",
+    base: "Un arquitecto decide usar eventos asíncronos en lugar de llamadas REST entre dos servicios. Lo registra en un documento breve con tres secciones: el contexto del problema, la decisión tomada y sus consecuencias.",
+    stem: "Ese documento se conoce como…",
+    opts: [
+      "Especificación de requerimientos de software (SRS)",
+      "Registro de decisión arquitectónica (ADR)",
+      "Diagrama de despliegue del modelo C4"
+    ],
+    ans: 1,
+    exp: "Un ADR (Architecture Decision Record) documenta UNA decisión arquitectónica importante: el CONTEXTO, la DECISIÓN, su estado y las CONSECUENCIAS (ventajas y costos). Se guarda junto al código para que el equipo sepa por qué se decidió así. La SRS documenta requerimientos, no decisiones de diseño."
+  },
+  {
+    id: "a2-65", sub: "2.1",
+    base: "Un sistema está organizado en capas: presentación, negocio y acceso a datos. Para «ir más rápido», un desarrollador hace que una pantalla consulte directamente la base de datos, saltándose la capa de negocio.",
+    stem: "¿Cuál es la principal consecuencia de esa decisión?",
+    opts: [
+      "Mejora la mantenibilidad, porque hay menos capas que revisar",
+      "Rompe el aislamiento: la pantalla queda acoplada a la base",
+      "No cambia nada, porque en capas cada una puede usar cualquiera"
+    ],
+    ans: 1,
+    exp: "En una arquitectura en CAPAS, cada capa usa solo la de abajo, y eso aísla los cambios. Si la presentación consulta directamente la base, queda ACOPLADA a ella: un cambio en las tablas rompe la pantalla, y las reglas del negocio se saltan o se duplican. Es el antipatrón de violar las capas."
+  },
+  {
+    id: "a2-66", sub: "2.1",
+    base: "En un sistema distribuido, los componentes no se conocen entre sí. Cada uno se registra en un intermediario, que recibe las peticiones de los clientes, localiza el servidor adecuado y le pasa la solicitud.",
+    stem: "¿Qué patrón arquitectónico se describe?",
+    opts: [
+      "Broker (intermediario)",
+      "Maestro-esclavo",
+      "Peer-to-peer"
+    ],
+    ans: 0,
+    exp: "Patrón BROKER: un intermediario coordina la comunicación entre componentes distribuidos. Los servidores se REGISTRAN en él y el broker LOCALIZA y reenvía cada petición, así que cliente y servidor no necesitan conocerse (CORBA y algunos brokers de mensajes siguen esta idea). En maestro-esclavo, un maestro reparte el trabajo entre esclavos idénticos."
   }
 ];

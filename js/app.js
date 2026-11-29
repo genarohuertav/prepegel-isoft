@@ -91,7 +91,7 @@ Object.values(GROUPS).forEach(members => {
 
 /* ---------------- Preferencias (tiempo por reactivo) ---------------- */
 const LS_PREFS = "isoft_prefs_v1";
-const DEFAULT_PREFS = { minDis: 2.9, minLG: 2, soloDis: true };
+const DEFAULT_PREFS = { minDis: 2.9, minLG: 2, soloDis: true, noVistas: true };
 function loadPrefs() {
   try { return { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(LS_PREFS) || "{}") }; }
   catch { return { ...DEFAULT_PREFS }; }
@@ -187,6 +187,14 @@ function pushHistory(entry) {
   h.unshift(entry);
   try { localStorage.setItem(LS_HISTORY, JSON.stringify(h.slice(0, 8))); } catch { /* sin almacenamiento */ }
 }
+/* Preguntas ya contestadas en cualquier modo: Simulacro y Examen real sacan primero las no vistas */
+const LS_SEEN = "isoft_seen_v1";
+function getSeen() {
+  return new Set(readList(LS_SEEN).filter(id => BY_ID[id]));
+}
+function saveSeen(set) {
+  try { localStorage.setItem(LS_SEEN, JSON.stringify([...set].filter(id => BY_ID[id]))); } catch { /* sin almacenamiento */ }
+}
 function refreshHomeStats() {
   const errs = [...getErrors()].filter(id => BY_ID[id]);
   $("#errors-count-tag").textContent =
@@ -260,7 +268,7 @@ function toUnits(pool) {
 
 /* Elige unidades hasta llenar `quota`, favoreciendo las que cubren los objetivos de `dims`
    (p. ej. ámbito y proceso). Un grupo que no cabe completo se recorta conservando su orden. */
-function pickUnits(units, quota, dims = []) {
+function pickUnits(units, quota, dims = [], seen = null) {
   const sel = dims.map(() => ({}));
   const fitOf = q => {
     let s = 0, c = 0;
@@ -278,7 +286,9 @@ function pickUnits(units, quota, dims = []) {
   while (remaining > 0 && pool.length) {
     let best = -Infinity, bi = 0;
     pool.forEach((u, i) => {
-      const f = u.reduce((s, q) => s + fitOf(q), 0) / u.length;
+      let f = u.reduce((s, q) => s + fitOf(q), 0) / u.length;
+      // Con «Priorizar no vistas», una unidad ya vista pesa menos que cualquier no vista
+      if (seen) f -= 3 * u.filter(q => seen.has(q.id)).length / u.length;
       if (f > best) { best = f; bi = i; }
     });
     let unit = pool.splice(bi, 1)[0];
@@ -296,6 +306,7 @@ function pickUnits(units, quota, dims = []) {
 
 /* Muestra un examen con las cuotas por subárea dadas (Lenguaje equilibrado por ámbito y proceso) */
 function sampleByQuotas(quotas) {
+  const seen = prefs.noVistas ? getSeen() : null;
   const bySub = {};
   BANK.forEach(q => (bySub[q.sub] = bySub[q.sub] || []).push(q));
   const out = [];
@@ -303,7 +314,7 @@ function sampleByQuotas(quotas) {
     if (!n || !bySub[sub]) return;
     const t = EXAM.lgTargets[sub];
     const dims = t ? [{ field: "ambito", target: t.ambito }, { field: "proceso", target: t.proceso }] : [];
-    out.push(...pickUnits(toUnits(bySub[sub]), n, dims));
+    out.push(...pickUnits(toUnits(bySub[sub]), n, dims, seen));
   });
   return out;
 }
@@ -516,6 +527,9 @@ function finishSession(timeUp) {
     if (ok) errSet.delete(i.q.id); else errSet.add(i.q.id);
   });
   saveErrors(errSet);
+  const seenSet = getSeen();
+  session.items.forEach(i => { if (i.picked !== null) seenSet.add(i.q.id); });
+  saveSeen(seenSet);
   pushHistory({ date: new Date().toISOString(), mode: MODE_NAMES[session.mode] || "Práctica", correct, total, pct });
   refreshHomeStats();
 
@@ -664,6 +678,9 @@ function openSetup(mode) {
   $("#input-min-lg").value = prefs.minLG;
   $("#toggle-solo-dis").checked = prefs.soloDis;
   $("#setup-solo-dis").hidden = mode === "practica";
+  $("#toggle-no-vistas").checked = prefs.noVistas;
+  $("#setup-no-vistas").hidden = mode === "practica";
+  renderSeenInfo();
   $("#setup-areas-block").hidden = mode !== "practica";
   $("#setup-length-block").hidden = mode !== "simulacro";
   $("#setup-exam-block").hidden = mode !== "examen";
@@ -709,7 +726,8 @@ function readTimeInputs() {
   prefs = {
     minDis: Number.isFinite(dis) ? clamp(dis) : DEFAULT_PREFS.minDis,
     minLG: Number.isFinite(lg) ? clamp(lg) : DEFAULT_PREFS.minLG,
-    soloDis: $("#toggle-solo-dis").checked
+    soloDis: $("#toggle-solo-dis").checked,
+    noVistas: $("#toggle-no-vistas").checked
   };
 }
 function syncTimeInputs() {
@@ -718,6 +736,20 @@ function syncTimeInputs() {
   $("#input-min-lg").disabled = !on;
 }
 $("#toggle-timer").addEventListener("change", syncTimeInputs);
+
+/* Cuántas preguntas disciplinares ya se contestaron y botón para reiniciar el conteo */
+function renderSeenInfo() {
+  const dis = BANK.filter(q => !isLG(q));
+  const seen = getSeen();
+  const n = dis.filter(q => seen.has(q.id)).length;
+  $("#seen-info").textContent = `Has contestado ${n} de ${dis.length} preguntas disciplinares; quedan ${dis.length - n} sin ver.`;
+}
+$("#toggle-no-vistas").addEventListener("change", readTimeInputs);
+$("#btn-seen-reset").addEventListener("click", () => {
+  saveSeen(new Set());
+  renderSeenInfo();
+  toast("Listo: todas las preguntas cuentan otra vez como no vistas.");
+});
 $("#toggle-solo-dis").addEventListener("change", () => {
   readTimeInputs();
   if (setupMode === "examen") renderExamInfo();

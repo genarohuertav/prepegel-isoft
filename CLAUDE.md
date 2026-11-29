@@ -87,11 +87,21 @@ Se está actualizando a la guía nueva: `docs/guia-dic-2026.pdf`. Rama de trabaj
 ## Publicación y caché (cache-busting)
 
 - En `index.html`, `css/style.css` y todos los `js/*.js` se cargan con un parámetro de versión:
-  `js/app.js?v=AAAA-MM-DD` (versión actual: `2026-11-19b`).
+  `js/app.js?v=AAAA-MM-DD` (versión actual: `2026-11-29`).
 - **Cada vez que se publique**, cambiar ese número en **todas** las etiquetas `<script>` y `<link>` a la
   fecha de la publicación (si hay dos el mismo día, agregar sufijo: `2026-11-18b`). Así los navegadores
   descargan los archivos nuevos en lugar de usar la copia en caché.
 - Todas las referencias llevan la misma versión. Si se agrega un archivo `.js` o `.css`, incluirle también el `?v=`.
+
+## Preguntas nuevas y no vistas (2026-11-29)
+
+- 60 preguntas nuevas, 10 por subárea, en las más bajas del examen real del 29 de noviembre: 1.1 (a1-63 a a1-72),
+  1.3 (a1-73 a a1-82), 2.1 (a2-57 a a2-66), 3.4 (a3-101 a a3-110), 3.1 (a3-111 a a3-120) y 4.2 (a4-66 a a4-75).
+  Banco: 380 reactivos (360 disciplinares).
+- Opción **«Priorizar preguntas no vistas»** en Simulacro y Examen real (activada por defecto, `prefs.noVistas`).
+  Al terminar cualquier sesión, los ids contestados se guardan en localStorage (`isoft_seen_v1`). Al muestrear,
+  `pickUnits` resta peso a las unidades ya vistas, así que primero salen las no vistas. El botón
+  «Reiniciar conteo» vacía la lista.
 
 ## Validación del banco
 

@@ -746,5 +746,249 @@ window.QB_A1 = [
     ],
     ans: 0,
     exp: "ISO/IEC/IEEE 29148:2018 describe tres especificaciones: la StRS (de los INTERESADOS o del negocio: necesidades, contexto, conceptos de operación), la SyRS (del SISTEMA completo, que puede incluir hardware, software y personas) y la SRS (del SOFTWARE: requerimientos funcionales, de desempeño, de interfaz y restricciones). Cada una se deriva de la anterior y debe poder rastrearse hacia ella."
+  },
+
+  /* ==================== 1.1 TIPOS DE REQUERIMIENTOS (nuevas, 29 nov) ==================== */
+  {
+    id: "a1-63", sub: "1.1",
+    base: "Para el portal de trámites de un municipio se especifica: «Un ciudadano que nunca ha usado el portal deberá completar el registro en menos de 5 minutos, sin ayuda ni capacitación».",
+    stem: "Según ISO/IEC 25010:2023, ¿a qué característica de calidad corresponde?",
+    opts: [
+      "Eficiencia de desempeño, porque fija un tiempo máximo de respuesta",
+      "Capacidad de interacción, en particular la facilidad de aprendizaje",
+      "Adecuación funcional, porque describe una función del registro"
+    ],
+    ans: 1,
+    exp: "Lo que se mide es qué tan rápido APRENDE a usar el sistema una persona nueva: es CAPACIDAD DE INTERACCIÓN (el nombre que ISO/IEC 25010:2023 da a la antigua usabilidad), subcaracterística de aprendizaje. El tiempo es del usuario, no del servidor, así que no es eficiencia de desempeño; y no describe qué hace el registro, sino qué tan fácil es usarlo."
+  },
+  {
+    id: "a1-64", sub: "1.1",
+    base: "Un sistema de expediente clínico debe enviar y recibir resultados de laboratorio de otros hospitales usando el estándar HL7, sin captura manual.",
+    stem: "Según ISO/IEC 25010:2023, este requerimiento corresponde a…",
+    opts: [
+      "Compatibilidad, subcaracterística de interoperabilidad",
+      "Flexibilidad, subcaracterística de adaptabilidad",
+      "Seguridad, subcaracterística de integridad"
+    ],
+    ans: 0,
+    exp: "INTEROPERABILIDAD: capacidad de intercambiar información con otros sistemas y usarla. Forma parte de la característica COMPATIBILIDAD. La flexibilidad trata de adaptar o instalar el sistema en otros entornos, y la integridad de impedir modificaciones no autorizadas."
+  },
+  {
+    id: "a1-65", sub: "1.1",
+    base: "Para el sistema de una casa de bolsa se pide: «Si el servidor principal se cae, el sistema deberá volver a operar en menos de 5 minutos sin perder ninguna operación confirmada».",
+    stem: "¿Qué característica de calidad y subcaracterística expresa?",
+    opts: [
+      "Mantenibilidad, por la capacidad de modificar el sistema rápido",
+      "Eficiencia de desempeño, por el tiempo de 5 minutos indicado",
+      "Fiabilidad, por la capacidad de recuperarse tras una falla"
+    ],
+    ans: 2,
+    exp: "RECUPERABILIDAD (dentro de FIABILIDAD): volver a operar y restablecer los datos después de una falla. Los 5 minutos son el tiempo de recuperación, no un tiempo de respuesta normal, así que no es eficiencia de desempeño. La mantenibilidad trata de cambiar el sistema, no de recuperarlo."
+  },
+  {
+    id: "a1-66", sub: "1.1",
+    base: "La empresa que contrata un sistema de facturación exige: «Cada módulo deberá poder probarse de forma aislada con pruebas automatizadas, sin depender de la base de datos real».",
+    stem: "Este planteamiento es un requerimiento de…",
+    opts: [
+      "Mantenibilidad, subcaracterística de capacidad de ser probado",
+      "Fiabilidad, subcaracterística de ausencia de fallos",
+      "Adecuación funcional, subcaracterística de corrección"
+    ],
+    ans: 0,
+    exp: "CAPACIDAD DE SER PROBADO (testability) es parte de MANTENIBILIDAD: qué tan fácil es definir y ejecutar pruebas sobre el sistema o sus componentes. No exige que el sistema no falle (fiabilidad) ni dice qué resultados debe dar (corrección); pide que sea fácil de probar."
+  },
+  {
+    id: "a1-67", sub: "1.1",
+    base: "Para una tienda en línea mexicana se documenta: «El sistema deberá mostrar el aviso de privacidad y obtener el consentimiento del cliente antes de guardar sus datos personales, conforme a la ley de protección de datos».",
+    stem: "Según la clasificación de Sommerville (de producto, organizacionales y externos), es un requerimiento no funcional…",
+    opts: [
+      "Organizacional, porque lo define el proceso interno de la empresa",
+      "Externo de tipo legal, porque lo impone una ley ajena al proyecto",
+      "De producto, porque describe una pantalla que el sistema mostrará"
+    ],
+    ans: 1,
+    exp: "Los requerimientos EXTERNOS vienen de fuera del sistema y de la organización: leyes, regulaciones o ética. Aquí la fuente es una LEY de protección de datos. Los organizacionales salen de políticas y procesos de la empresa (lenguaje, método de trabajo), y los de producto restringen el comportamiento del software (rendimiento, fiabilidad)."
+  },
+  {
+    id: "a1-68", sub: "1.1",
+    base: "En el contrato de desarrollo se lee: «El proyecto seguirá el proceso Scrum de la empresa y toda la documentación se entregará en las plantillas corporativas».",
+    stem: "Según Sommerville, ¿cómo se clasifica este requerimiento no funcional?",
+    opts: [
+      "De producto, porque afecta la calidad final del software entregado",
+      "Externo, porque lo exige el cliente por medio de un contrato",
+      "Organizacional, porque sale de las políticas y procesos internos"
+    ],
+    ans: 2,
+    exp: "Un requerimiento ORGANIZACIONAL se deriva de las políticas y procedimientos de la organización: el proceso de desarrollo que se usa, las plantillas, el lenguaje de programación estándar. No restringe cómo se comporta el software (de producto) ni viene de una ley o de la ética (externo)."
+  },
+  {
+    id: "a1-69", sub: "1.1",
+    base: "Para un sistema que sustituirá al anterior se anotan dos requerimientos: «Migrar los 12 años de historial de clientes al nuevo sistema» y «Capacitar a los 80 cajeros antes del arranque».",
+    stem: "Según BABOK, estos requerimientos son de…",
+    opts: [
+      "Transición: solo se necesitan para pasar del sistema actual al nuevo",
+      "Solución funcional: describen funciones permanentes del nuevo sistema",
+      "Negocio: expresan los objetivos estratégicos de la organización"
+    ],
+    ans: 0,
+    exp: "BABOK distingue requerimientos de negocio, de interesados, de solución (funcionales y no funcionales) y de TRANSICIÓN. Los de transición describen lo necesario para pasar del estado actual al futuro (migración de datos, capacitación, convivencia de sistemas) y dejan de necesitarse al terminar ese paso."
+  },
+  {
+    id: "a1-70", sub: "1.1",
+    base: "Un sistema de licitaciones del gobierno debe usar firma electrónica en cada propuesta, de modo que el proveedor no pueda negar después que la envió.",
+    stem: "¿Qué subcaracterística de seguridad (ISO/IEC 25010:2023) se busca?",
+    opts: [
+      "Confidencialidad, porque solo el gobierno puede leer la propuesta",
+      "No repudio, porque prueba que la acción ocurrió y quién la hizo",
+      "Autenticidad, porque comprueba la identidad al iniciar sesión"
+    ],
+    ans: 1,
+    exp: "NO REPUDIO: capacidad de demostrar que una acción o evento ocurrió, para que no pueda negarse después. La firma electrónica liga la propuesta con quien la envió. La confidencialidad protege que nadie más la lea, y la autenticidad comprueba que alguien es quien dice ser; ninguna impide negar el envío."
+  },
+  {
+    id: "a1-71", sub: "1.1",
+    base: "Se usa el modelo FURPS+ para clasificar requerimientos. Uno dice: «Una nueva sucursal deberá configurarse e instalarse sin modificar el código, solo con un archivo de parámetros».",
+    stem: "¿A qué letra de FURPS corresponde?",
+    opts: [
+      "F, funcionalidad, porque describe una capacidad del sistema",
+      "P, rendimiento, porque reduce el tiempo de puesta en marcha",
+      "S, soporte, porque trata de configurar y mantener el sistema"
+    ],
+    ans: 2,
+    exp: "FURPS: Funcionalidad, Usabilidad (Usability), fiabilidad (Reliability), rendimiento (Performance) y SOPORTE (Supportability), que agrupa mantenibilidad, configurabilidad, instalación y adaptabilidad. El «+» añade restricciones de diseño, implementación, interfaz y físicas."
+  },
+  {
+    id: "a1-72", sub: "1.1",
+    base: "Para una plataforma de exámenes en línea se especifica: «El sistema deberá atender a 10 000 alumnos conectados al mismo tiempo durante la aplicación».",
+    stem: "Según ISO/IEC 25010:2023, ¿qué subcaracterística de eficiencia de desempeño describe?",
+    opts: [
+      "Capacidad: el límite máximo de carga que el sistema debe soportar",
+      "Comportamiento temporal: el tiempo que tarda cada respuesta",
+      "Utilización de recursos: la memoria y el CPU que se consumen"
+    ],
+    ans: 0,
+    exp: "La EFICIENCIA DE DESEMPEÑO tiene tres subcaracterísticas: comportamiento temporal (tiempos de respuesta), utilización de recursos (CPU, memoria, red) y CAPACIDAD (límites máximos, como usuarios concurrentes o transacciones). El requerimiento fija cuántos usuarios simultáneos, no cuánto tarda cada respuesta."
+  },
+
+  /* ==================== 1.3 DOCUMENTACIÓN DE REQUERIMIENTOS (nuevas, 29 nov) ==================== */
+  {
+    id: "a1-73", sub: "1.3",
+    base: "En una tienda en línea, el caso de uso «Pagar pedido» funciona siempre igual. Solo a veces, si el cliente tiene un cupón, se ejecuta también «Aplicar cupón».",
+    stem: "¿Cómo se modela esa relación en el diagrama de casos de uso?",
+    opts: [
+      "«include» de Pagar pedido hacia Aplicar cupón, porque siempre se usa",
+      "«extend» de Aplicar cupón hacia Pagar pedido, porque es opcional",
+      "Generalización de Aplicar cupón hacia Pagar pedido, como herencia"
+    ],
+    ans: 1,
+    exp: "«EXTEND» modela comportamiento OPCIONAL o condicional que se agrega al caso base en un punto de extensión; la flecha sale del caso que extiende (Aplicar cupón) y apunta al base (Pagar pedido). «Include» es para lo que el caso base SIEMPRE ejecuta, y la generalización se usa cuando un caso es una versión especializada de otro."
+  },
+  {
+    id: "a1-74", sub: "1.3",
+    base: "En un sistema de un banco, el Gerente de sucursal puede hacer todo lo que hace el Cajero y, además, autorizar retiros grandes.",
+    stem: "En el diagrama de casos de uso, la forma correcta de modelarlo es…",
+    opts: [
+      "Una asociación «include» entre el actor Gerente y el actor Cajero",
+      "Dos actores separados, cada uno conectado a todos sus casos de uso",
+      "Una generalización: Gerente hereda de Cajero y suma su caso propio"
+    ],
+    ans: 2,
+    exp: "La GENERALIZACIÓN DE ACTORES (línea con triángulo hueco apuntando al actor general) indica que el actor hijo hereda todos los casos de uso del padre y puede tener otros. Así el Gerente hereda los del Cajero y solo se le conecta «Autorizar retiro grande». «Include» se usa entre casos de uso, no entre actores, y repetir todas las líneas complica el diagrama."
+  },
+  {
+    id: "a1-75", sub: "1.3",
+    base: "Un criterio de aceptación está escrito así:\nDado que el cliente tiene $500 de saldo\nCuando intenta retirar $800\nEntonces el sistema rechaza el retiro y muestra «Saldo insuficiente».",
+    stem: "En el formato Gherkin, la parte «Entonces» expresa…",
+    opts: [
+      "El resultado esperado y comprobable después de la acción",
+      "El contexto o estado inicial antes de que ocurra la acción",
+      "La acción o el evento que realiza el usuario en el sistema"
+    ],
+    ans: 0,
+    exp: "GHERKIN (Dado / Cuando / Entonces, o Given / When / Then): DADO describe el contexto inicial, CUANDO la acción o el evento, y ENTONCES el RESULTADO ESPERADO que se puede verificar. Por eso estos criterios se convierten fácilmente en pruebas automatizadas (BDD)."
+  },
+  {
+    id: "a1-76", sub: "1.3",
+    base: "En el caso de uso «Comprar boleto» se anotó: «Al terminar con éxito, el asiento queda marcado como vendido y el cliente recibe su boleto por correo».",
+    stem: "Esta sección del caso de uso se denomina…",
+    opts: [
+      "Precondición",
+      "Postcondición",
+      "Flujo alternativo"
+    ],
+    ans: 1,
+    exp: "La POSTCONDICIÓN (o garantía de éxito) describe el estado en que queda el sistema cuando el caso de uso termina bien. La precondición es lo que debe cumplirse ANTES de empezar (por ejemplo, haber iniciado sesión), y un flujo alternativo describe otro camino posible, como un error o una excepción."
+  },
+  {
+    id: "a1-77", sub: "1.3",
+    base: "Un coach ágil explica que una historia de usuario no es solo la frase escrita: también es la plática con el equipo para aclarar detalles y las pruebas que confirman que quedó lista.",
+    stem: "Este modelo de Ron Jeffries se conoce como las tres C:",
+    opts: [
+      "Cliente, compromiso y calidad",
+      "Contexto, criterio y cobertura",
+      "Tarjeta, conversación y confirmación"
+    ],
+    ans: 2,
+    exp: "Las TRES C de una historia de usuario: CARD (tarjeta, la frase breve), CONVERSATION (conversación, donde se aclaran los detalles con el usuario y el equipo) y CONFIRMATION (confirmación, los criterios de aceptación que prueban que se cumplió). La tarjeta es solo un recordatorio de la conversación."
+  },
+  {
+    id: "a1-78", sub: "1.3",
+    base: "El analista debe documentar el proceso de aprobación de un crédito: tiene decisiones (aprobado o rechazado) y dos revisiones que se hacen en paralelo antes de una firma final.",
+    stem: "¿Qué diagrama UML representa mejor ese flujo?",
+    opts: [
+      "Diagrama de actividades, con nodos de decisión y barras de bifurcación",
+      "Diagrama de clases, con las asociaciones entre crédito y cliente",
+      "Diagrama de despliegue, con los nodos donde corre cada módulo"
+    ],
+    ans: 0,
+    exp: "El DIAGRAMA DE ACTIVIDADES modela flujos de trabajo: acciones, nodos de DECISIÓN (rombos) y barras de BIFURCACIÓN y UNIÓN (fork y join) para actividades en paralelo. El de clases muestra la estructura estática, y el de despliegue, el hardware donde se ejecuta el software."
+  },
+  {
+    id: "a1-79", sub: "1.3",
+    base: "Al inicio del análisis, el equipo dibuja todo el sistema de nómina como un solo círculo, rodeado por las entidades externas (empleado, banco, SAT) y las flechas de datos que entran y salen.",
+    stem: "Este diagrama se conoce como…",
+    opts: [
+      "Diagrama entidad-relación del modelo de datos",
+      "Diagrama de contexto, o DFD de nivel 0",
+      "Diagrama de secuencia de los mensajes del sistema"
+    ],
+    ans: 1,
+    exp: "El DIAGRAMA DE CONTEXTO (DFD de nivel 0) muestra el sistema como un único proceso y sus intercambios de datos con las ENTIDADES EXTERNAS, lo que fija el alcance. Los niveles siguientes del DFD desglosan ese proceso. El diagrama entidad-relación modela tablas y relaciones, y el de secuencia, el orden de los mensajes entre objetos."
+  },
+  {
+    id: "a1-80", sub: "1.3",
+    base: "Una empresa fabrica un cajero automático completo. Antes de separar lo que hará el software, documenta los requerimientos de todo el sistema: hardware, software, operadores y procedimientos.",
+    stem: "Según ISO/IEC/IEEE 29148:2018, ese documento es la…",
+    opts: [
+      "SRS: especificación de requerimientos del software",
+      "StRS: especificación de requerimientos de los interesados",
+      "SyRS: especificación de requerimientos del sistema"
+    ],
+    ans: 2,
+    exp: "La SyRS especifica los requerimientos del SISTEMA completo, que puede incluir hardware, software, personas y procedimientos. Se deriva de la StRS (necesidades de los interesados) y de ella se desprende la SRS, que se limita al software."
+  },
+  {
+    id: "a1-81", sub: "1.3",
+    base: "Un proyecto de 40 personas guarda sus requerimientos en documentos de Word que circulan por correo. Hay versiones distintas, no se sabe quién cambió qué y nadie puede ligar cada requerimiento con sus pruebas.",
+    stem: "¿Qué solución atiende mejor el problema?",
+    opts: [
+      "Una herramienta de gestión de requerimientos con repositorio central",
+      "Una carpeta compartida para que todos editen el mismo documento",
+      "Un formato de Word más detallado con una tabla de cambios al final"
+    ],
+    ans: 0,
+    exp: "Una HERRAMIENTA DE GESTIÓN DE REQUERIMIENTOS (por ejemplo, IBM DOORS, Jama o Jira con extensiones) guarda cada requerimiento como un elemento con atributos, historial de versiones, responsable, estado y vínculos de TRAZABILIDAD con diseño y pruebas. Una carpeta compartida o un mejor formato no dan trazabilidad ni control real de versiones."
+  },
+  {
+    id: "a1-82", sub: "1.3",
+    base: "En la especificación de un sistema escolar se agrega una sección que dice, para cada dato: «matrícula: texto de 9 caracteres, obligatorio, formato AAAA-NNNN; promedio: decimal de 0.0 a 10.0, un decimal».",
+    stem: "Esa sección corresponde al…",
+    opts: [
+      "Glosario, que explica el significado de los términos del negocio",
+      "Diccionario de datos, que define tipo, formato y valores válidos",
+      "Modelo de casos de uso, que describe cómo se registra un alumno"
+    ],
+    ans: 1,
+    exp: "El DICCIONARIO DE DATOS define cada dato del sistema: nombre, tipo, longitud, formato, si es obligatorio y su rango de valores válidos. El GLOSARIO, en cambio, explica en lenguaje del negocio qué significa cada término (qué es una «baja temporal»), sin detalles técnicos."
   }
 ];
