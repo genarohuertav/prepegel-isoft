@@ -1467,5 +1467,237 @@ window.QB_A3 = [
     ],
     ans: 1,
     exp: "En Java los String son INMUTABLES: cada concatenación crea un objeto nuevo y copia todo el texto anterior, así que el ciclo hace un trabajo que crece de forma cuadrática. StringBuilder modifica un solo búfer interno y agrega cada línea sin copiar lo anterior. El ciclo sí termina; solo es ineficiente."
+  },
+
+  /* ==================== 3.1 LENGUAJES DE DESARROLLO (nuevas, 4 dic) ==================== */
+  {
+    id: "a3-121", sub: "3.1",
+    base: "Un equipo escribe una herramienta en Go y la compila en Windows. Genera un archivo .exe que corre sin instalar nada más. Ahora necesita que también corra en servidores Linux.",
+    stem: "¿Qué debe hacer y por qué?",
+    opts: [
+      "Copiar el mismo .exe, porque Go usa una m\u00e1quina virtual",
+      "Compilarlo otra vez para Linux, porque el ejecutable es c\u00f3digo nativo",
+      "Instalar un int\u00e9rprete de Go en Linux para leer el c\u00f3digo fuente"
+    ],
+    ans: 1,
+    exp: "Go es un lenguaje COMPILADO a código máquina NATIVO: el ejecutable depende del sistema operativo y del procesador, así que hay que compilarlo para cada plataforma (Go lo facilita con la compilación cruzada). No usa una máquina virtual como Java ni se interpreta línea por línea."
+  },
+  {
+    id: "a3-122", sub: "3.1",
+    base: "En Java:\n\nint edad = \"veinte\";",
+    stem: "¿Cuándo se detecta el error y por qué?",
+    opts: [
+      "Al ejecutar, cuando el programa llega a esa l\u00ednea",
+      "Nunca, porque Java convierte el texto a n\u00famero solo",
+      "Al compilar, porque Java tiene tipado est\u00e1tico"
+    ],
+    ans: 2,
+    exp: "Java tiene TIPADO ESTÁTICO: los tipos se revisan al COMPILAR, y asignar un String a un int es un error de compilación; el programa ni siquiera se genera. En Python, que es dinámico, este tipo de error aparece al ejecutar. Java tampoco convierte texto a número automáticamente."
+  },
+  {
+    id: "a3-123", sub: "3.1",
+    base: "En JavaScript:\n\nconsole.log(\"0\" == 0);\nconsole.log(\"0\" === 0);",
+    stem: "¿Qué imprime?",
+    opts: [
+      "true y false",
+      "true y true",
+      "false y false"
+    ],
+    ans: 0,
+    exp: "El operador == compara CON CONVERSIÓN de tipos (coerción): convierte \"0\" en el número 0, así que da true. El operador === compara SIN conversión: un texto nunca es igual a un número, así que da false. Por eso en JavaScript se recomienda usar ===. Es una consecuencia de su tipado débil."
+  },
+  {
+    id: "a3-124", sub: "3.1",
+    base: "En Java:\n\nvoid marcar(int[] datos) { datos[0] = 99; }\n...\nint[] lista = {1, 2, 3};\nmarcar(lista);\nSystem.out.println(lista[0]);",
+    stem: "¿Qué imprime?",
+    opts: [
+      "1, porque Java pasa una copia completa del arreglo",
+      "99, porque la funci\u00f3n recibe la referencia al mismo arreglo",
+      "Error de compilaci\u00f3n, porque no se puede cambiar un par\u00e1metro"
+    ],
+    ans: 1,
+    exp: "Java pasa todo por valor, pero con un arreglo u objeto lo que se copia es la REFERENCIA: datos y lista apuntan al MISMO arreglo en memoria. Al cambiar datos[0], cambia lista[0]. Imprime 99. Con un int (tipo primitivo) sí se copiaría el valor y el original no cambiaría."
+  },
+  {
+    id: "a3-125", sub: "3.1",
+    base: "En Java:\n\nvoid reemplazar(int[] datos) { datos = new int[]{7, 7, 7}; }\n...\nint[] lista = {1, 2, 3};\nreemplazar(lista);\nSystem.out.println(lista[0]);",
+    stem: "¿Qué imprime?",
+    opts: [
+      "7, porque el arreglo se pas\u00f3 por referencia",
+      "Error en ejecuci\u00f3n, porque se perdi\u00f3 la referencia",
+      "1, porque solo la copia local apunta al arreglo nuevo"
+    ],
+    ans: 2,
+    exp: "La función recibe una COPIA de la referencia. Al hacer datos = new int[]{...}, solo esa copia local apunta a un arreglo nuevo; lista sigue apuntando al original {1, 2, 3}. Imprime 1. Es la trampa clásica: se puede cambiar el CONTENIDO del objeto (datos[0] = 7 sí lo cambiaría), pero no hacer que la variable original apunte a otro."
+  },
+  {
+    id: "a3-126", sub: "3.1",
+    base: "En C:\n\nint a = 5;\nint *p = &a;\nint b = *p;\nb = 10;\nprintf(\"%d\", a);",
+    stem: "¿Qué imprime?",
+    opts: [
+      "5, porque b recibi\u00f3 una copia del valor y no la direcci\u00f3n",
+      "10, porque b y a comparten la misma memoria a trav\u00e9s de p",
+      "Una direcci\u00f3n de memoria, porque p apunta hacia a"
+    ],
+    ans: 0,
+    exp: "p guarda la dirección de a, y *p es el VALOR que hay ahí (5). La línea int b = *p COPIA ese 5 en una variable nueva b. Cambiar b no afecta a a, así que imprime 5. Si se hubiera escrito *p = 10, entonces sí cambiaría a."
+  },
+  {
+    id: "a3-127", sub: "3.1",
+    base: "En Java:\n\nvoid procesar() {\n  int total = 0;\n  Cliente c = new Cliente();\n}",
+    stem: "¿Dónde se guardan, normalmente, total y el objeto Cliente?",
+    opts: [
+      "Los dos en el mont\u00edculo (heap), porque est\u00e1n en un m\u00e9todo",
+      "total en la pila y el objeto Cliente en el mont\u00edculo (heap)",
+      "Los dos en la pila, y se liberan solos al salir del m\u00e9todo"
+    ],
+    ans: 1,
+    exp: "Las variables LOCALES de tipos primitivos (total) y las referencias viven en la PILA y desaparecen al salir del método. Los OBJETOS creados con new viven en el MONTÍCULO (heap); el recolector de basura los libera cuando ya nadie los referencia. La variable c (la referencia) está en la pila, pero el objeto al que apunta está en el heap."
+  },
+  {
+    id: "a3-128", sub: "3.1",
+    base: "Para detectar duplicados, un programa compara cada elemento de una lista de n elementos con todos los demás usando dos ciclos anidados.",
+    stem: "¿Cuál es su complejidad en el peor caso?",
+    opts: [
+      "O(n log n)",
+      "O(n)",
+      "O(n\u00b2)"
+    ],
+    ans: 2,
+    exp: "Dos ciclos ANIDADOS que recorren n elementos cada uno hacen del orden de n × n comparaciones: O(n²). Con una tabla hash se podrían detectar duplicados en O(n) promedio, y ordenando primero la lista, en O(n log n)."
+  },
+  {
+    id: "a3-129", sub: "3.1",
+    base: "En Java:\n\nint total = 100;\nint personas = 0;\nint promedio = total / personas;",
+    stem: "¿Qué ocurre?",
+    opts: [
+      "Lanza ArithmeticException al ejecutar esa l\u00ednea",
+      "El compilador rechaza el programa por dividir entre cero",
+      "promedio toma el valor Infinity y el programa contin\u00faa"
+    ],
+    ans: 0,
+    exp: "La división ENTERA entre cero lanza ArithmeticException en TIEMPO DE EJECUCIÓN; el compilador no la detecta porque el valor de personas se conoce hasta que el programa corre. Solo con tipos de punto flotante (double) el resultado sería Infinity, sin excepción."
+  },
+  {
+    id: "a3-130", sub: "3.1",
+    base: "Una empresa desarrollará una app NATIVA para iPhone y quiere usar el lenguaje que Apple promueve oficialmente para sus plataformas.",
+    stem: "¿Qué lenguaje debe usar?",
+    opts: [
+      "Kotlin",
+      "Swift",
+      "C#"
+    ],
+    ans: 1,
+    exp: "SWIFT es el lenguaje moderno de Apple para iOS, iPadOS y macOS (antes se usaba Objective-C). KOTLIN es el lenguaje que Google recomienda para Android, y C# es el lenguaje principal del ecosistema .NET de Microsoft."
+  },
+
+  /* ==================== 3.4 GESTIÓN DE DATOS (nuevas, 4 dic) ==================== */
+  {
+    id: "a3-131", sub: "3.4",
+    base: "La transacción T1 lee el saldo de una cuenta: 100. Mientras tanto, T2 cambia ese saldo a 80 y hace COMMIT. T1, todavía abierta, vuelve a leer el mismo saldo y ahora obtiene 80.",
+    stem: "¿Qué anomalía ocurrió y qué nivel de aislamiento mínimo la evita?",
+    opts: [
+      "Lectura sucia, que se evita con READ COMMITTED",
+      "Lectura fantasma, que se evita con READ COMMITTED",
+      "Lectura no repetible, que se evita con REPEATABLE READ"
+    ],
+    ans: 2,
+    exp: "LECTURA NO REPETIBLE: dentro de la misma transacción, leer DOS VECES el mismo dato da valores distintos porque otra transacción lo modificó y confirmó en medio. La evita REPEATABLE READ. No es lectura sucia, porque T2 sí había confirmado; ni fantasma, que trata de filas NUEVAS que aparecen en una consulta."
+  },
+  {
+    id: "a3-132", sub: "3.4",
+    base: "T1 ejecuta SELECT COUNT(*) FROM pedidos WHERE fecha = hoy y obtiene 10. T2 inserta un pedido nuevo de hoy y confirma. T1 repite la misma consulta y obtiene 11.",
+    stem: "¿Qué anomalía es?",
+    opts: [
+      "Lectura fantasma: aparecieron filas nuevas en la consulta",
+      "Lectura sucia: T1 ley\u00f3 datos que no estaban confirmados",
+      "Lectura no repetible: cambi\u00f3 el valor de una fila ya le\u00edda"
+    ],
+    ans: 0,
+    exp: "LECTURA FANTASMA: al repetir una consulta con la misma condición aparecen (o desaparecen) FILAS por inserciones o borrados de otra transacción. La evita el nivel SERIALIZABLE. La no repetible es cuando cambia el valor de una fila que ya se leyó, y la sucia, cuando se leen datos no confirmados."
+  },
+  {
+    id: "a3-133", sub: "3.4",
+    base: "La tabla CUENTA tiene la regla CHECK (saldo >= 0). Una transacción intenta dejar un saldo en -200 y el manejador la rechaza completa.",
+    stem: "¿Qué propiedad ACID se está protegiendo principalmente?",
+    opts: [
+      "Durabilidad",
+      "Consistencia",
+      "Aislamiento"
+    ],
+    ans: 1,
+    exp: "CONSISTENCIA: una transacción lleva la base de un estado válido a otro estado válido, respetando todas sus reglas (restricciones CHECK, llaves foráneas, etc.). Si viola una regla, se rechaza. La durabilidad protege lo ya confirmado ante fallas, y el aislamiento evita que transacciones simultáneas se estorben."
+  },
+  {
+    id: "a3-134", sub: "3.4",
+    base: "Un administrador necesita eliminar por completo la tabla TEMPORAL_2023: sus datos y también su estructura, para que ya no exista en la base.",
+    stem: "¿Qué sentencia usa y a qué sublenguaje pertenece?",
+    opts: [
+      "DELETE FROM TEMPORAL_2023, del DML",
+      "TRUNCATE TABLE TEMPORAL_2023, del DCL",
+      "DROP TABLE TEMPORAL_2023, del DDL"
+    ],
+    ans: 2,
+    exp: "DROP TABLE elimina la tabla COMPLETA (estructura y datos) y es DDL, porque cambia la estructura de la base. DELETE (DML) borra filas pero la tabla sigue existiendo, y TRUNCATE vacía todas las filas manteniendo la estructura (se considera DDL, no DCL; el DCL es GRANT y REVOKE)."
+  },
+  {
+    id: "a3-135", sub: "3.4",
+    base: "Una empresa hace un respaldo completo cada domingo y, de lunes a sábado, un respaldo que copia solo lo que cambió desde el respaldo del DÍA ANTERIOR. El jueves en la mañana falla el disco.",
+    stem: "¿Qué necesita para restaurar hasta el miércoles?",
+    opts: [
+      "El completo del domingo y solo el respaldo del mi\u00e9rcoles",
+      "El completo del domingo y los de lunes, martes y mi\u00e9rcoles",
+      "Solo el respaldo del mi\u00e9rcoles, que ya incluye todo"
+    ],
+    ans: 1,
+    exp: "Copiar solo lo que cambió desde el respaldo ANTERIOR (de cualquier tipo) es un respaldo INCREMENTAL. Cada uno tiene solo los cambios de su día, así que para restaurar se necesitan el completo y TODOS los incrementales en orden. Si fuera DIFERENCIAL (cambios desde el último completo), bastarían el completo y el último diferencial."
+  },
+  {
+    id: "a3-136", sub: "3.4",
+    base: "Una red social replica sus publicaciones en otro centro de datos. Prefiere que cada publicación se confirme al instante al usuario, aunque si el sitio principal cae se puedan perder los últimos segundos de publicaciones.",
+    stem: "¿Qué tipo de replicación eligió?",
+    opts: [
+      "As\u00edncrona: confirma de inmediato y copia despu\u00e9s",
+      "S\u00edncrona: espera a la r\u00e9plica antes de confirmar",
+      "Ninguna: un respaldo nocturno cumple el mismo objetivo"
+    ],
+    ans: 0,
+    exp: "La replicación ASÍNCRONA confirma la escritura sin esperar a la réplica: es más rápida, pero si el principal falla se pueden perder los últimos cambios aún no copiados. La SÍNCRONA espera a la réplica (no se pierde nada, pero hay más latencia). Un respaldo nocturno perdería todo el día."
+  },
+  {
+    id: "a3-137", sub: "3.4",
+    base: "Durante una falla de red entre dos centros de datos, un sistema bancario distribuido prefiere RECHAZAR las operaciones en el sitio aislado antes que mostrar saldos que podrían estar desactualizados.",
+    stem: "Según el teorema CAP, ¿qué eligió y qué sacrificó?",
+    opts: [
+      "Eligi\u00f3 disponibilidad y sacrific\u00f3 la consistencia",
+      "Eligi\u00f3 consistencia y sacrific\u00f3 la disponibilidad",
+      "Eligi\u00f3 tolerancia a particiones y sacrific\u00f3 la durabilidad"
+    ],
+    ans: 1,
+    exp: "Ante una partición (P), el sistema debe escoger entre CONSISTENCIA (todos ven el mismo dato) y DISPONIBILIDAD (siempre responde). Al rechazar operaciones para no dar datos viejos, ELIGIÓ CONSISTENCIA y SACRIFICÓ DISPONIBILIDAD (un sistema CP). Si siguiera respondiendo con datos posiblemente viejos, habría elegido disponibilidad. La durabilidad no es parte de CAP."
+  },
+  {
+    id: "a3-138", sub: "3.4",
+    base: "En una base distribuida de una empresa, la tabla EMPLEADO se divide: las columnas (id, nombre, puesto) quedan en el sitio de recursos humanos y las columnas (id, salario, cuenta_bancaria) en el sitio de nómina.",
+    stem: "¿Qué tipo de fragmentación es?",
+    opts: [
+      "Horizontal, porque cada sitio tiene distintos empleados",
+      "Mixta, porque se combinan filas y columnas a la vez",
+      "Vertical, porque cada sitio guarda distintas columnas"
+    ],
+    ans: 2,
+    exp: "FRAGMENTACIÓN VERTICAL: se reparten las COLUMNAS, repitiendo la llave (id) en cada fragmento para poder reconstruir la tabla con un JOIN. La HORIZONTAL reparte FILAS (por ejemplo, empleados de cada región), y la mixta aplica las dos. Aquí todos los empleados están en ambos sitios, con distintas columnas."
+  },
+  {
+    id: "a3-139", sub: "3.4",
+    base: "Una tienda quiere recomendar: «clientes que compraron este producto también compraron…», recorriendo relaciones cliente-producto de varios saltos en tiempo real.",
+    stem: "¿Qué base de datos NoSQL se ajusta mejor?",
+    opts: [
+      "Orientada a grafos, porque recorre relaciones de varios niveles",
+      "Clave-valor, porque cada producto tiene un identificador \u00fanico",
+      "Columnar, porque guarda millones de ventas por columnas"
+    ],
+    ans: 0,
+    exp: "Las bases ORIENTADAS A GRAFOS (como Neo4j) guardan nodos (clientes, productos) y relaciones explícitas (compró), y recorren caminos de varios saltos sin JOIN costosos: ideales para recomendaciones y redes. La clave-valor solo busca por llave y la columnar sirve para agregar grandes volúmenes de datos."
   }
 ];
