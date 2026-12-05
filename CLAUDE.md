@@ -87,7 +87,7 @@ Se está actualizando a la guía nueva: `docs/guia-dic-2026.pdf`. Rama de trabaj
 ## Publicación y caché (cache-busting)
 
 - En `index.html`, `css/style.css` y todos los `js/*.js` se cargan con un parámetro de versión:
-  `js/app.js?v=AAAA-MM-DD` (versión actual: `2026-11-29`).
+  `js/app.js?v=AAAA-MM-DD` (versión actual: `2026-12-04`).
 - **Cada vez que se publique**, cambiar ese número en **todas** las etiquetas `<script>` y `<link>` a la
   fecha de la publicación (si hay dos el mismo día, agregar sufijo: `2026-11-18b`). Así los navegadores
   descargan los archivos nuevos en lugar de usar la copia en caché.
@@ -102,6 +102,9 @@ Se está actualizando a la guía nueva: `docs/guia-dic-2026.pdf`. Rama de trabaj
   Al terminar cualquier sesión, los ids contestados se guardan en localStorage (`isoft_seen_v1`). Al muestrear,
   `pickUnits` resta peso a las unidades ya vistas, así que primero salen las no vistas. El botón
   «Reiniciar conteo» vacía la lista.
+
+- 4 dic: 59 preguntas nuevas más en las mismas seis subáreas (1.1 a1-83 a a1-92; 1.3 a1-93 a a1-102; 2.1 a2-67 a a2-76;
+  3.1 a3-121 a a3-130; 3.4 a3-131 a a3-139; 4.2 a4-76 a a4-85), para el examen real de ensayo del 5 dic. Banco: 439.
 
 ## Validación del banco
 

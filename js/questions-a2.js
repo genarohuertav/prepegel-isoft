@@ -715,5 +715,127 @@ window.QB_A2 = [
     ],
     ans: 0,
     exp: "Patrón BROKER: un intermediario coordina la comunicación entre componentes distribuidos. Los servidores se REGISTRAN en él y el broker LOCALIZA y reenvía cada petición, así que cliente y servidor no necesitan conocerse (CORBA y algunos brokers de mensajes siguen esta idea). En maestro-esclavo, un maestro reparte el trabajo entre esclavos idénticos."
+  },
+
+  /* ==================== 2.1 DISEÑO ARQUITECTÓNICO (nuevas, 4 dic) ==================== */
+  {
+    id: "a2-67", sub: "2.1",
+    base: "En una tienda en línea, el servicio de pedidos publica el evento «PedidoCreado». Inventario, facturación y correo se suscriben y reaccionan. Meses después se agrega un servicio de puntos de lealtad que también se suscribe, sin tocar el código de pedidos.",
+    stem: "¿Qué ventaja del estilo basado en eventos se aprovechó?",
+    opts: [
+      "Bajo acoplamiento: el publicador no conoce a sus suscriptores",
+      "Consistencia inmediata: todos los servicios se actualizan a la vez",
+      "Menor latencia: cada llamada se responde de forma síncrona"
+    ],
+    ans: 0,
+    exp: "En PUBLICAR-SUSCRIBIR, el publicador emite el evento sin saber quién lo escucha, así que se pueden agregar o quitar suscriptores sin modificarlo: BAJO ACOPLAMIENTO. A cambio, la comunicación es asíncrona y la consistencia suele ser EVENTUAL, no inmediata."
+  },
+  {
+    id: "a2-68", sub: "2.1",
+    base: "Una empresa con un monolito estable y un equipo de 6 personas evalúa migrar a 25 microservicios porque «es lo moderno».",
+    stem: "¿Cuál es el principal costo que debe considerar?",
+    opts: [
+      "Que el código de cada servicio será más difícil de leer",
+      "Mayor complejidad operativa: red, monitoreo y datos distribuidos",
+      "Que ya no podrá usar bases de datos relacionales en ningún servicio"
+    ],
+    ans: 1,
+    exp: "Los MICROSERVICIOS dan despliegue y escalamiento independientes, pero agregan COMPLEJIDAD OPERATIVA: comunicación por red (latencia y fallas parciales), monitoreo distribuido, despliegues múltiples y consistencia entre bases de datos separadas. Para un equipo pequeño con un monolito estable, ese costo suele superar al beneficio. Cada servicio puede usar la base de datos que convenga, incluida una relacional."
+  },
+  {
+    id: "a2-69", sub: "2.1",
+    base: "En una aplicación con MVC, el usuario hace clic en «Guardar». Un componente recibe la acción, pide al modelo que guarde los datos y decide qué pantalla mostrar después.",
+    stem: "¿Qué componente hace esto?",
+    opts: [
+      "La vista",
+      "El modelo",
+      "El controlador"
+    ],
+    ans: 2,
+    exp: "En MVC, el CONTROLADOR recibe las acciones del usuario, coordina al modelo y elige la vista que se mostrará. El MODELO contiene los datos y las reglas de negocio, y la VISTA solo presenta la información."
+  },
+  {
+    id: "a2-70", sub: "2.1",
+    base: "El catálogo de una tienda se consulta miles de veces por minuto y cambia una vez al día. La base de datos se satura. El arquitecto guarda en memoria los resultados de las consultas más comunes durante una hora.",
+    stem: "¿Qué táctica aplica y qué atributo de calidad favorece?",
+    opts: [
+      "Caché, para mejorar el rendimiento",
+      "Redundancia, para mejorar la disponibilidad",
+      "Cifrado, para mejorar la seguridad"
+    ],
+    ans: 0,
+    exp: "Guardar resultados ya calculados para no repetir la consulta es la táctica de CACHÉ, que mejora el RENDIMIENTO (tiempos de respuesta y carga de la base). Funciona bien cuando los datos se leen mucho y cambian poco. La redundancia duplica componentes para tolerar fallas, y el cifrado protege datos."
+  },
+  {
+    id: "a2-71", sub: "2.1",
+    base: "En un portal bancario, después de 5 intentos fallidos de inicio de sesión la cuenta se bloquea 15 minutos, cada acceso se registra y todas las conexiones usan TLS.",
+    stem: "¿A qué atributo de calidad responden principalmente estas tácticas?",
+    opts: [
+      "Rendimiento",
+      "Seguridad",
+      "Modificabilidad"
+    ],
+    ans: 1,
+    exp: "Limitar intentos (resistir ataques), autenticar, registrar accesos (auditar) y cifrar son tácticas de SEGURIDAD. Las de rendimiento buscan responder más rápido (caché, concurrencia), y las de modificabilidad facilitan los cambios (bajo acoplamiento, encapsulamiento)."
+  },
+  {
+    id: "a2-72", sub: "2.1",
+    base: "Un arquitecto documenta con el modelo 4+1 en qué servidores físicos corre cada parte: dos servidores web, un clúster de base de datos y un balanceador de carga, con la red que los conecta.",
+    stem: "¿Qué vista está elaborando?",
+    opts: [
+      "Vista lógica",
+      "Vista de desarrollo",
+      "Vista física"
+    ],
+    ans: 2,
+    exp: "La VISTA FÍSICA (o de despliegue) del modelo 4+1 muestra en qué nodos de hardware se ejecuta el software y cómo se conectan. La vista LÓGICA describe la funcionalidad (clases, objetos), y la de DESARROLLO, cómo se organiza el código en módulos y paquetes."
+  },
+  {
+    id: "a2-73", sub: "2.1",
+    base: "En un sistema de procesamiento de video, el arquitecto documenta qué tareas corren en paralelo, cómo se sincronizan los hilos y cómo se comunican los procesos para lograr buen rendimiento.",
+    stem: "Según el modelo 4+1, ¿qué vista es?",
+    opts: [
+      "Vista de proceso",
+      "Vista lógica",
+      "Vista de escenarios"
+    ],
+    ans: 0,
+    exp: "La VISTA DE PROCESO trata la concurrencia: procesos, hilos, sincronización y comunicación, y con ello atributos como rendimiento y disponibilidad. La lógica describe la funcionalidad y la de escenarios (el «+1») usa casos de uso para unir y validar las otras cuatro."
+  },
+  {
+    id: "a2-74", sub: "2.1",
+    base: "Con el modelo C4, el equipo ya tiene el diagrama de contexto y el de contenedores (app web, API y base de datos). Ahora abre la API y dibuja sus partes internas: controladores, servicio de pagos y repositorio de pedidos.",
+    stem: "¿Qué nivel de C4 está dibujando?",
+    opts: [
+      "Contexto",
+      "Componentes",
+      "Código"
+    ],
+    ans: 1,
+    exp: "C4 tiene cuatro niveles de acercamiento: CONTEXTO (el sistema y su entorno), CONTENEDORES (aplicaciones y almacenes de datos desplegables), COMPONENTES (las partes principales DENTRO de un contenedor, como controladores y servicios) y CÓDIGO (clases). Abrir la API para ver sus partes es el nivel de componentes."
+  },
+  {
+    id: "a2-75", sub: "2.1",
+    base: "Escenario de calidad: «Durante la operación normal, un usuario envía una búsqueda al servicio de catálogo; el sistema devuelve los resultados en menos de 300 ms en el 95 % de los casos».",
+    stem: "¿Qué parte del escenario es «en menos de 300 ms en el 95 % de los casos»?",
+    opts: [
+      "El estímulo",
+      "El entorno",
+      "La medida de la respuesta"
+    ],
+    ans: 2,
+    exp: "Un escenario de atributo de calidad tiene seis partes: fuente (el usuario), estímulo (envía una búsqueda), artefacto (el servicio de catálogo), entorno (operación normal), respuesta (devuelve resultados) y MEDIDA DE LA RESPUESTA (menos de 300 ms en el 95 % de los casos). La medida es lo que hace al escenario comprobable."
+  },
+  {
+    id: "a2-76", sub: "2.1",
+    base: "En una evaluación ATAM se detecta que cifrar todos los mensajes entre servicios mejora la seguridad, pero aumenta la latencia y baja el rendimiento.",
+    stem: "¿Cómo se llama en ATAM una decisión así?",
+    opts: [
+      "Punto de compromiso (trade-off)",
+      "Punto de sensibilidad",
+      "Escenario de crecimiento"
+    ],
+    ans: 0,
+    exp: "En ATAM, un PUNTO DE COMPROMISO (trade-off) es una decisión que afecta a VARIOS atributos de calidad en sentidos opuestos: mejora uno y empeora otro. Un PUNTO DE SENSIBILIDAD afecta de forma importante a UN atributo. Los escenarios de crecimiento describen cambios esperados en el sistema."
   }
 ];

@@ -990,5 +990,249 @@ window.QB_A1 = [
     ],
     ans: 1,
     exp: "El DICCIONARIO DE DATOS define cada dato del sistema: nombre, tipo, longitud, formato, si es obligatorio y su rango de valores válidos. El GLOSARIO, en cambio, explica en lenguaje del negocio qué significa cada término (qué es una «baja temporal»), sin detalles técnicos."
+  },
+
+  /* ==================== 1.1 TIPOS DE REQUERIMIENTOS (nuevas, 4 dic) ==================== */
+  {
+    id: "a1-83", sub: "1.1",
+    base: "Para el sistema de una clínica se documenta: «El sistema enviará un SMS al paciente 24 horas antes de su cita».",
+    stem: "¿Cómo se clasifica este requerimiento?",
+    opts: [
+      "Funcional: describe un servicio que el sistema debe realizar",
+      "No funcional de rendimiento, porque menciona 24 horas",
+      "Restricción, porque obliga a usar un proveedor de SMS"
+    ],
+    ans: 0,
+    exp: "Es FUNCIONAL: dice QUÉ hace el sistema (enviar un recordatorio). Las «24 horas» indican cuándo se envía el mensaje, no qué tan rápido responde el sistema, así que no es un requerimiento de rendimiento. Tampoco impone una tecnología o proveedor, por lo que no es una restricción. Truco: si al quitar los números queda una acción del sistema, es funcional."
+  },
+  {
+    id: "a1-84", sub: "1.1",
+    base: "Para un sistema de pagos se especifica: «El servicio deberá estar operativo el 99.95 % del tiempo de cada mes».",
+    stem: "Según ISO/IEC 25010:2023, ¿a qué característica y subcaracterística corresponde?",
+    opts: [
+      "Eficiencia de desempeño, subcaracterística de capacidad",
+      "Fiabilidad, subcaracterística de disponibilidad",
+      "Mantenibilidad, subcaracterística de modificabilidad"
+    ],
+    ans: 1,
+    exp: "DISPONIBILIDAD: el porcentaje de tiempo que el sistema está operativo y accesible cuando se necesita. Es parte de FIABILIDAD. La capacidad habla de cuántos usuarios o transacciones soporta, y la modificabilidad de qué tan fácil es cambiar el sistema."
+  },
+  {
+    id: "a1-85", sub: "1.1",
+    base: "Para el software que controla los semáforos de un crucero se especifica: «El sistema nunca deberá mostrar luz verde en dos direcciones que se cruzan; ante cualquier falla, todas las luces pasarán a rojo intermitente».",
+    stem: "Según ISO/IEC 25010:2023, este requerimiento pertenece a la característica de…",
+    opts: [
+      "Seguridad (security), porque impide accesos indebidos",
+      "Fiabilidad, porque busca que el sistema no tenga fallas",
+      "Protección (safety), porque evita da\u00f1os a las personas"
+    ],
+    ans: 2,
+    exp: "PROTECCIÓN (safety), característica nueva en ISO/IEC 25010:2023: que el sistema no ponga en peligro a personas, bienes o el entorno. Incluye subcaracterísticas como «a prueba de fallos» (pasar a un estado seguro ante una falla). La SEGURIDAD (security) protege datos y accesos, y la fiabilidad busca que el sistema funcione sin fallar, no que falle de forma segura."
+  },
+  {
+    id: "a1-86", sub: "1.1",
+    base: "En un sistema de expedientes se pide: «Antes de eliminar un expediente, el sistema pedirá confirmación y permitirá deshacer la eliminación durante 30 días».",
+    stem: "Según ISO/IEC 25010:2023, ¿qué subcaracterística atiende principalmente?",
+    opts: [
+      "Protección contra errores del usuario, de la capacidad de interacción",
+      "Recuperabilidad, de la fiabilidad, porque restaura los datos",
+      "Integridad, de la seguridad, porque impide cambios no autorizados"
+    ],
+    ans: 0,
+    exp: "La PROTECCIÓN CONTRA ERRORES DEL USUARIO es parte de la CAPACIDAD DE INTERACCIÓN (antes usabilidad): el sistema evita que el usuario cometa errores o le permite corregirlos (confirmar, deshacer). La recuperabilidad trata de recuperarse de una FALLA del sistema, y la integridad de impedir modificaciones no autorizadas, no equivocaciones del propio usuario."
+  },
+  {
+    id: "a1-87", sub: "1.1",
+    base: "En la especificación de un sistema de nómina se anota: «El aguinaldo se calculará como al menos 15 días de salario, de acuerdo con la Ley Federal del Trabajo».",
+    stem: "Según Sommerville, ¿qué tipo de requerimiento es?",
+    opts: [
+      "De dominio: sale de las reglas del área en que opera el sistema",
+      "De usuario: lo redact\u00f3 el cliente en lenguaje natural",
+      "Organizacional: lo impone la pol\u00edtica interna de la empresa"
+    ],
+    ans: 0,
+    exp: "Un requerimiento de DOMINIO se deriva del dominio de aplicación del sistema: sus reglas, leyes o cálculos propios (aquí, la regla laboral del aguinaldo). Los requerimientos de usuario se distinguen por su nivel de detalle y su público, no por su origen, y los organizacionales salen de políticas de la empresa (proceso, lenguaje), no de una ley del área."
+  },
+  {
+    id: "a1-88", sub: "1.1",
+    base: "Un mismo requerimiento se escribió de dos formas:\n(1) «El cliente podrá consultar el saldo de sus cuentas».\n(2) «Al seleccionar una cuenta, el sistema consultará el servicio SALDOS-V2 con el número de cuenta, mostrará el saldo disponible y el retenido con dos decimales y registrará la consulta en la bitácora».",
+    stem: "¿Cómo se clasifican (1) y (2)?",
+    opts: [
+      "(1) de sistema y (2) de usuario",
+      "(1) de usuario y (2) de sistema",
+      "Los dos son requerimientos de dominio"
+    ],
+    ans: 1,
+    exp: "Los requerimientos de USUARIO están en lenguaje natural, sin detalles técnicos, y van dirigidos al cliente (1). Los de SISTEMA describen con detalle lo que el software debe hacer y sirven de base para el diseño y el contrato (2). Ninguno sale de las reglas propias del área de negocio, así que no son de dominio."
+  },
+  {
+    id: "a1-89", sub: "1.1",
+    base: "Un cliente pide: «La interfaz deberá ser amigable». El analista debe reescribirlo para que se pueda verificar.",
+    stem: "¿Cuál es la mejor reescritura?",
+    opts: [
+      "«La interfaz será moderna, intuitiva y f\u00e1cil de usar para todos»",
+      "«La interfaz seguir\u00e1 las mejores pr\u00e1cticas de dise\u00f1o del mercado»",
+      "«El 90 % de usuarios nuevos registrar\u00e1 una venta en menos de 3 min»"
+    ],
+    ans: 2,
+    exp: "Un requerimiento VERIFICABLE se puede comprobar con una prueba objetiva: tiene quién, qué y una medida (90 %, usuarios nuevos, menos de 3 minutos). «Moderna», «intuitiva», «fácil» o «mejores prácticas» son términos ambiguos: cada quien los interpreta distinto y no hay forma de demostrar que se cumplen."
+  },
+  {
+    id: "a1-90", sub: "1.1",
+    base: "Una cadena con una sola sucursal planea crecer a 20 en dos años. Pide: «El sistema deberá soportar las nuevas sucursales agregando servidores, sin rediseñar la aplicación».",
+    stem: "Según ISO/IEC 25010:2023, ¿qué subcaracterística expresa?",
+    opts: [
+      "Escalabilidad, de la flexibilidad",
+      "Capacidad, de la eficiencia de desempeño",
+      "Instalabilidad, de la flexibilidad"
+    ],
+    ans: 0,
+    exp: "ESCALABILIDAD: la capacidad de crecer o reducirse para atender más carga agregando recursos. En ISO/IEC 25010:2023 está dentro de FLEXIBILIDAD (antes portabilidad). La capacidad fija un límite de carga en un momento dado (por ejemplo, 10 000 usuarios), no cómo crecer, y la instalabilidad trata de lo fácil que es instalar o desinstalar el sistema."
+  },
+  {
+    id: "a1-91", sub: "1.1",
+    base: "En un sistema escolar se pide: «Ninguna calificación cerrada podrá modificarse sin autorización del coordinador, y cada cambio quedará registrado».",
+    stem: "¿Qué subcaracterística de seguridad (ISO/IEC 25010:2023) atiende principalmente la primera parte?",
+    opts: [
+      "Confidencialidad: que solo los autorizados lean los datos",
+      "Integridad: impedir modificaciones no autorizadas a los datos",
+      "Disponibilidad: que los datos se puedan consultar siempre"
+    ],
+    ans: 1,
+    exp: "INTEGRIDAD: el sistema impide el acceso o la MODIFICACIÓN no autorizada de datos. La CONFIDENCIALIDAD protege que nadie no autorizado LEA la información, y la disponibilidad no es parte de la seguridad sino de la fiabilidad. Registrar cada cambio (la segunda parte) apoya la responsabilidad, otra subcaracterística de seguridad."
+  },
+  {
+    id: "a1-92", sub: "1.1",
+    base: "Para una app móvil de mensajería se especifica: «La app no deberá ocupar más de 150 MB de memoria RAM ni más del 5 % de batería por hora de uso».",
+    stem: "Según ISO/IEC 25010:2023, ¿qué subcaracterística de la eficiencia de desempeño describe?",
+    opts: [
+      "Comportamiento temporal",
+      "Capacidad",
+      "Utilizaci\u00f3n de recursos"
+    ],
+    ans: 2,
+    exp: "UTILIZACIÓN DE RECURSOS: cuánta memoria, CPU, batería o red consume el sistema. El comportamiento temporal mide TIEMPOS de respuesta, y la capacidad, los límites MÁXIMOS de carga (usuarios, transacciones). Las tres son subcaracterísticas de la eficiencia de desempeño."
+  },
+
+  /* ==================== 1.3 DOCUMENTACIÓN DE REQUERIMIENTOS (nuevas, 4 dic) ==================== */
+  {
+    id: "a1-93", sub: "1.3",
+    base: "En el sistema de una tienda, cada vez que se ejecuta el caso de uso «Cobrar», el sistema ejecuta también «Calcular impuestos». Sin ese cálculo, el cobro no se puede completar.",
+    stem: "¿Qué relación se dibuja y en qué dirección?",
+    opts: [
+      "\u00abinclude\u00bb, con la flecha de Cobrar hacia Calcular impuestos",
+      "\u00abextend\u00bb, con la flecha de Calcular impuestos hacia Cobrar",
+      "\u00abinclude\u00bb, con la flecha de Calcular impuestos hacia Cobrar"
+    ],
+    ans: 0,
+    exp: "Como el caso base (Cobrar) SIEMPRE necesita el otro, es «include». En «include» la flecha punteada sale del caso BASE y apunta al caso INCLUIDO: Cobrar → Calcular impuestos. «extend» se usaría si el comportamiento fuera opcional, y en ese caso la flecha va del que extiende hacia el base."
+  },
+  {
+    id: "a1-94", sub: "1.3",
+    base: "Durante el caso de uso «Pagar», solo si el cliente lo pide, el sistema ejecuta «Generar factura fiscal». La mayoría de los clientes paga sin factura.",
+    stem: "¿Cómo se modela correctamente?",
+    opts: [
+      "\u00abinclude\u00bb de Pagar hacia Generar factura fiscal",
+      "\u00abextend\u00bb de Generar factura fiscal hacia Pagar",
+      "Generalizaci\u00f3n de Generar factura fiscal hacia Pagar"
+    ],
+    ans: 1,
+    exp: "Es comportamiento OPCIONAL («solo si el cliente lo pide»), así que la relación es «extend». La flecha sale del caso que EXTIENDE (Generar factura fiscal) y apunta al caso BASE (Pagar). «include» sería para algo que se hace siempre, y la generalización se usa cuando un caso es una versión especializada de otro."
+  },
+  {
+    id: "a1-95", sub: "1.3",
+    base: "Un sistema de facturación envía cada factura al servicio web del SAT, que la valida y devuelve el sello digital. El analista duda si dibujar al SAT en el diagrama de casos de uso.",
+    stem: "¿Qué es correcto?",
+    opts: [
+      "No, porque los actores solo pueden ser personas usuarias",
+      "No, porque el SAT es parte interna del sistema de facturaci\u00f3n",
+      "S\u00ed, como actor: un actor es cualquier entidad externa que interact\u00faa"
+    ],
+    ans: 2,
+    exp: "Un ACTOR es cualquier entidad EXTERNA al sistema que interactúa con él: una persona, un rol, otro sistema o un dispositivo. El servicio del SAT está fuera del sistema y participa en el caso de uso, así que se modela como actor (a veces con el estereotipo «system» o un ícono de caja). No es parte interna del sistema que se está construyendo."
+  },
+  {
+    id: "a1-96", sub: "1.3",
+    base: "En el caso de uso «Cancelar pedido» se escribió: «El pedido existe y todavía no ha sido enviado al cliente».",
+    stem: "Esta sección del caso de uso es la…",
+    opts: [
+      "Postcondici\u00f3n",
+      "Precondici\u00f3n",
+      "Garant\u00eda m\u00ednima"
+    ],
+    ans: 1,
+    exp: "La PRECONDICIÓN es lo que debe ser verdadero ANTES de que el caso de uso pueda empezar: aquí, que el pedido exista y no se haya enviado. La POSTCONDICIÓN describe cómo queda el sistema al terminar con éxito (el pedido cancelado y el pago reembolsado), y la garantía mínima, lo que se asegura aunque el caso falle."
+  },
+  {
+    id: "a1-97", sub: "1.3",
+    base: "En el backlog aparece la historia: «Como usuario quiero que la app sea agradable para disfrutar usarla».",
+    stem: "Según INVEST, ¿qué problema principal tiene?",
+    opts: [
+      "No es testeable: no hay forma objetiva de saber cu\u00e1ndo est\u00e1 terminada",
+      "No es independiente, porque depende de otras historias del backlog",
+      "No es negociable, porque fija todos los detalles de la interfaz"
+    ],
+    ans: 0,
+    exp: "La T de INVEST es TESTEABLE: debe ser posible verificar si la historia se cumplió, normalmente con criterios de aceptación. «Agradable» es subjetivo y no permite escribir una prueba. La historia no dice nada que dependa de otras ni fija detalles; al contrario, es demasiado vaga."
+  },
+  {
+    id: "a1-98", sub: "1.3",
+    base: "Criterio de aceptación:\nDado que el usuario tiene 3 artículos en su carrito\nCuando elimina uno de ellos\nEntonces el carrito muestra 2 artículos y el total actualizado.",
+    stem: "En este formato, la parte «Dado» describe…",
+    opts: [
+      "La acci\u00f3n que realiza el usuario",
+      "El resultado que se debe comprobar",
+      "El contexto o estado inicial del escenario"
+    ],
+    ans: 2,
+    exp: "En Gherkin: DADO = el contexto o estado inicial (3 artículos en el carrito), CUANDO = la acción o el evento (eliminar uno), ENTONCES = el resultado esperado y verificable (2 artículos y el total actualizado)."
+  },
+  {
+    id: "a1-99", sub: "1.3",
+    base: "El cliente pide cambiar el requerimiento RF-12 (cálculo de descuentos). El líder necesita saber rápidamente qué módulos de diseño, qué código y qué casos de prueba se verán afectados.",
+    stem: "¿Qué herramienta de documentación le da esa información?",
+    opts: [
+      "La matriz de trazabilidad, siguiendo el requerimiento hacia adelante",
+      "El glosario, porque define el t\u00e9rmino \u00abdescuento\u00bb del negocio",
+      "El diagrama de contexto, porque muestra las entidades externas"
+    ],
+    ans: 0,
+    exp: "La MATRIZ DE TRAZABILIDAD liga cada requerimiento con su diseño, su código y sus pruebas. Seguirla HACIA ADELANTE (del requerimiento a lo construido) permite el ANÁLISIS DE IMPACTO de un cambio. El glosario solo define términos y el diagrama de contexto muestra el alcance del sistema."
+  },
+  {
+    id: "a1-100", sub: "1.3",
+    base: "La SRS ya fue aprobada y está en línea base. Un desarrollador, para «ahorrar tiempo», edita directamente el documento y agrega un requerimiento que le pidió un usuario por correo.",
+    stem: "¿Qué está mal y qué debió hacerse?",
+    opts: [
+      "Nada, porque el usuario es quien conoce mejor sus necesidades",
+      "Se salt\u00f3 el control de cambios: debi\u00f3 registrar una solicitud para el comit\u00e9",
+      "Debi\u00f3 crear una SRS nueva desde cero con todos los requerimientos"
+    ],
+    ans: 1,
+    exp: "Una vez en LÍNEA BASE, la SRS solo cambia mediante el CONTROL DE CAMBIOS: se registra la solicitud, se analiza su impacto y la aprueba o rechaza el comité de control de cambios (CCB); después se actualizan los documentos y la trazabilidad. Editar directamente rompe la línea base. Rehacer la SRS desde cero es innecesario."
+  },
+  {
+    id: "a1-101", sub: "1.3",
+    base: "El analista quiere documentar el ORDEN de los mensajes entre el cliente, la app, el servicio de pagos y el banco durante una compra, incluyendo qué responde cada uno.",
+    stem: "¿Qué diagrama UML es el adecuado?",
+    opts: [
+      "Diagrama de clases",
+      "Diagrama de despliegue",
+      "Diagrama de secuencia"
+    ],
+    ans: 2,
+    exp: "El DIAGRAMA DE SECUENCIA muestra, en orden temporal (de arriba hacia abajo), los mensajes que intercambian los participantes y sus respuestas. El de clases muestra la estructura estática, y el de despliegue, en qué hardware corre cada componente."
+  },
+  {
+    id: "a1-102", sub: "1.3",
+    base: "En un user story map, el equipo traza la primera línea horizontal de modo que incluya, para cada actividad del usuario (buscar, comparar, pagar, rastrear), la versión más simple que funcione.",
+    stem: "¿Qué representa esa primera franja?",
+    opts: [
+      "La primera entrega m\u00ednima que recorre todo el flujo del usuario",
+      "Las historias de mayor costo t\u00e9cnico, que se estiman primero",
+      "Los requerimientos no funcionales de toda la aplicaci\u00f3n"
+    ],
+    ans: 0,
+    exp: "En USER STORY MAPPING, las líneas horizontales cortan FRANJAS DE ENTREGA. La primera suele ser el producto mínimo viable o «esqueleto andante»: una versión básica de cada actividad, de modo que el usuario pueda recorrer el flujo completo de punta a punta. No agrupa por costo ni por tipo de requerimiento."
   }
 ];

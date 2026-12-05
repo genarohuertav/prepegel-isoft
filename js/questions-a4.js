@@ -911,5 +911,127 @@ window.QB_A4 = [
     ],
     ans: 0,
     exp: "Niveles de prueba: UNITARIA (cada componente por separado, la hace el desarrollador), de INTEGRACIÓN (la interacción entre componentes), de SISTEMA (el sistema completo contra los requerimientos) y de ACEPTACIÓN (el cliente o usuario decide si el sistema cumple y lo recibe; también se conoce como UAT)."
+  },
+
+  /* ==================== 4.2 CALIDAD DE SOFTWARE (nuevas, 4 dic) ==================== */
+  {
+    id: "a4-76", sub: "4.2",
+    base: "Antes de entregar, el equipo revisa que cada pantalla y cada cálculo cumplan exactamente lo que dice la especificación de requerimientos, punto por punto.",
+    stem: "¿Qué actividad realiza?",
+    opts: [
+      "Validación: ¿construimos el producto correcto?",
+      "Verificación: ¿construimos el producto correctamente?",
+      "Prueba de aceptación del cliente con sus datos reales"
+    ],
+    ans: 1,
+    exp: "VERIFICACIÓN: comparar el producto contra su ESPECIFICACIÓN («¿lo construimos correctamente?»). La VALIDACIÓN compara contra la NECESIDAD REAL del usuario («¿construimos lo correcto?»), normalmente con usuarios reales; la prueba de aceptación es una forma de validación que hace el cliente."
+  },
+  {
+    id: "a4-77", sub: "4.2",
+    base: "El módulo de pedidos y el módulo de pagos pasaron todas sus pruebas por separado. Al conectarlos, los pagos fallan porque pedidos envía el monto como texto y pagos lo espera como número.",
+    stem: "¿Qué nivel de prueba debió detectar este error?",
+    opts: [
+      "Prueba de integración",
+      "Prueba unitaria",
+      "Prueba de estrés"
+    ],
+    ans: 0,
+    exp: "La PRUEBA DE INTEGRACIÓN revisa cómo se comunican los componentes ya probados por separado: formatos, interfaces y contratos entre módulos. Las UNITARIAS prueban cada módulo aislado (y aquí pasaron), y las de ESTRÉS llevan al sistema más allá de su carga máxima."
+  },
+  {
+    id: "a4-78", sub: "4.2",
+    base: "Cada vez que se genera una nueva versión, un script revisa en dos minutos que la aplicación arranque, que se pueda iniciar sesión y que abra la pantalla principal. Si algo falla, la versión se descarta antes de hacer pruebas más largas.",
+    stem: "¿Qué tipo de prueba es?",
+    opts: [
+      "Prueba de regresión completa",
+      "Prueba de aceptación",
+      "Prueba de humo"
+    ],
+    ans: 2,
+    exp: "La PRUEBA DE HUMO es una revisión rápida y superficial de que lo básico funciona («¿sale humo al encenderlo?») antes de invertir en pruebas más profundas. La de REGRESIÓN vuelve a correr todo el conjunto de pruebas tras un cambio, y la de ACEPTACIÓN la hace el cliente para recibir el sistema."
+  },
+  {
+    id: "a4-79", sub: "4.2",
+    base: "Un campo acepta cantidades de 1 a 100. El probador divide las entradas en tres grupos (menores que 1, de 1 a 100, mayores que 100) y prueba un solo valor de cada grupo: -5, 50 y 150.",
+    stem: "¿Qué técnica aplica?",
+    opts: [
+      "Análisis de valores límite",
+      "Partición de equivalencia",
+      "Cobertura de ramas"
+    ],
+    ans: 1,
+    exp: "PARTICIÓN DE EQUIVALENCIA: se agrupan las entradas que el sistema debería tratar igual (clases válidas e inválidas) y se prueba un valor representativo de cada grupo. El ANÁLISIS DE VALORES LÍMITE probaría los bordes (0, 1, 100 y 101). Las dos son de caja negra; la cobertura de ramas es de caja blanca."
+  },
+  {
+    id: "a4-80", sub: "4.2",
+    base: "Una función tiene tres instrucciones if independientes y un ciclo while. No tiene otras decisiones.",
+    stem: "¿Cuánto vale su complejidad ciclomática V(G) y qué indica?",
+    opts: [
+      "4: hay 4 defectos posibles que se deben corregir",
+      "4: se necesitan al menos 4 casos de prueba",
+      "5: hay 5 caminos independientes y al menos 5 casos de prueba"
+    ],
+    ans: 2,
+    exp: "V(G) = número de decisiones + 1. Hay 4 decisiones (3 if y 1 while), así que V(G) = 4 + 1 = 5. Indica que hay 5 CAMINOS INDEPENDIENTES y se necesitan al menos 5 casos de prueba para recorrerlos. V(G) mide complejidad, no cuenta defectos."
+  },
+  {
+    id: "a4-81", sub: "4.2",
+    base: "El grafo de flujo de una función tiene 9 aristas y 7 nodos.",
+    stem: "¿Cuál es su complejidad ciclomática V(G)?",
+    opts: [
+      "4",
+      "2",
+      "16"
+    ],
+    ans: 0,
+    exp: "V(G) = aristas − nodos + 2 = 9 − 7 + 2 = 4. Hay 4 caminos independientes. Las otras opciones salen de errores típicos: restar sin sumar 2 (9 − 7 = 2) o sumar aristas y nodos (16)."
+  },
+  {
+    id: "a4-82", sub: "4.2",
+    base: "En una empresa, cada proyecto ya planea su trabajo, controla sus requerimientos y da seguimiento a su avance. Pero cada líder lo hace a su manera: no hay procesos estándar para toda la organización.",
+    stem: "Según CMMI, ¿en qué nivel de madurez está?",
+    opts: [
+      "Nivel 2, Gestionado",
+      "Nivel 3, Definido",
+      "Nivel 1, Inicial"
+    ],
+    ans: 0,
+    exp: "NIVEL 2, GESTIONADO: los proyectos se planifican, se controlan y se les da seguimiento, pero a nivel de PROYECTO. El NIVEL 3, DEFINIDO, exige procesos ESTÁNDAR para TODA la organización, que cada proyecto adapta. El nivel 1, Inicial, es cuando el trabajo es caótico y depende de esfuerzos individuales."
+  },
+  {
+    id: "a4-83", sub: "4.2",
+    base: "Una empresa quiere una norma internacional que describa los procesos de todo el ciclo de vida del software: adquisición, suministro, desarrollo, operación y mantenimiento.",
+    stem: "¿Qué norma corresponde?",
+    opts: [
+      "ISO/IEC 25010",
+      "ISO/IEC/IEEE 29119",
+      "ISO/IEC/IEEE 12207"
+    ],
+    ans: 2,
+    exp: "ISO/IEC/IEEE 12207 define los PROCESOS DEL CICLO DE VIDA del software. ISO/IEC 25010 define el modelo de CALIDAD del producto (sus características), e ISO/IEC/IEEE 29119 trata específicamente de las PRUEBAS de software."
+  },
+  {
+    id: "a4-84", sub: "4.2",
+    base: "En un módulo de 15 000 líneas de código (15 KLOC) se encontraron 30 defectos durante las pruebas.",
+    stem: "¿Cuál es su densidad de defectos?",
+    opts: [
+      "0.5 defectos por KLOC",
+      "2 defectos por KLOC",
+      "450 defectos por KLOC"
+    ],
+    ans: 1,
+    exp: "Densidad de defectos = defectos / KLOC = 30 / 15 = 2 defectos por cada mil líneas. Las otras opciones invierten la división (15 / 30 = 0.5) o multiplican (30 × 15 = 450). Sirve para comparar la calidad de módulos de distinto tamaño."
+  },
+  {
+    id: "a4-85", sub: "4.2",
+    base: "Una función tiene un if con else:\n\nsi (edad >= 18) { tipo = \"adulto\"; }\nsino { tipo = \"menor\"; }\nregresar tipo;\n\nEl único caso de prueba usa edad = 30.",
+    stem: "¿Qué cobertura logra?",
+    opts: [
+      "100 % de sentencias, pero solo 50 % de ramas",
+      "Ni 100 % de sentencias ni 100 % de ramas",
+      "100 % de sentencias y 100 % de ramas"
+    ],
+    ans: 1,
+    exp: "Con edad = 30 se ejecuta la rama verdadera, pero la sentencia del «sino» (tipo = \"menor\") NUNCA se ejecuta: la cobertura de sentencias NO llega a 100 %. Y de las dos ramas solo se probó una: 50 % de ramas. Ojo con la diferencia: en un if SIN else, un solo caso verdadero sí cubre el 100 % de las sentencias."
   }
 ];
